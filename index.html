@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New Me</title>
+<style>
+:root{--bg:#f7f3ed;--card:#fffdf9;--ink:#4b433b;--muted:#8c8176;--accent:#b99d82;--line:#e9dfd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:30px 18px;text-align:center;background:#eee6dc}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:2px;margin:0 0 8px;font-size:32px}.sub{color:var(--muted);font-size:13px;letter-spacing:1px}
+main{max-width:850px;margin:22px auto;padding:0 14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #66553a0a}
+h2{font: normal 21px Georgia,serif;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:14px Arial}textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:22px;background:var(--accent);color:white;padding:12px 18px;font-weight:600;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#e8dfd5;color:var(--ink)}.status{font-size:13px;color:var(--muted);margin-top:10px}.checklist label{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px}.checklist input{width:auto}
+.entry{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.entry:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+</style>
+</head>
+<body>
+<header><h1>The New Me</h1><div class="sub">A LITTLE PROGRESS, EVERY DAY</div></header>
+<main>
+<section class="card">
+<h2>Welcome to your glow-up journal</h2>
+<p style="color:var(--muted);font-size:14px">Sign in with your Google account to save your daily progress across your devices.</p>
+<button id="signIn">Sign in with Google</button><button id="signOut" class="secondary" hidden>Sign out</button>
+<div id="authStatus" class="status">Not signed in.</div>
+</section>
+<form id="dailyForm">
+<section class="card"><h2>Daily check-in</h2><div class="grid">
+<div><label for="date">Date</label><input id="date" type="date" required></div>
+<div><label for="weight">Weight (kg)</label><input id="weight" type="number" step="0.1" placeholder="e.g. 60"></div>
+<div><label for="steps">Steps</label><input id="steps" type="number" min="0" placeholder="e.g. 6000"></div>
+<div><label for="water">Water (glasses)</label><input id="water" type="number" min="0" placeholder="e.g. 8"></div>
+<div><label for="mood">Mood</label><select id="mood"><option value="">Choose mood</option><option>Happy</option><option>Calm</option><option>Motivated</option><option>Tired</option><option>Stressed</option></select></div>
+<div><label for="saved">Money saved (₱)</label><input id="saved" type="number" min="0" placeholder="e.g. 100"></div>
+</div></section>
+<section class="card"><h2>Skincare & beauty</h2><div class="checklist">
+<label><input type="checkbox" id="am"> Morning skincare</label>
+<label><input type="checkbox" id="spf"> Sunscreen</label>
+<label><input type="checkbox" id="pm"> Evening skincare</label>
+<label><input type="checkbox" id="body"> Body care / lotion</label>
+<label><input type="checkbox" id="hair"> Hair care</label>
+<label><input type="checkbox" id="move"> Exercise or movement</label>
+</div></section>
+<section class="card"><h2>Mindset & notes</h2>
+<label for="journal">What went well today? What would you like to improve?</label><textarea id="journal" placeholder="Write a little note to yourself..."></textarea>
+<label for="wishlist">Beauty, fitness or shopping wishlist</label><textarea id="wishlist" placeholder="Add ideas and things to plan for..."></textarea>
+<button type="submit">Save today's progress</button><div id="saveStatus" class="status"></div>
+</section>
+</form>
+<section class="card"><h2>Recent progress</h2><div id="entries" class="status">Sign in to view your saved entries.</div></section>
+</main>
+<footer>THE NEW ME · YOUR JOURNEY, YOUR PACE</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyB5r4-MnbTAX-3afzyc9pZXlOi-oRxVjW0",
+  authDomain: "new-me-7d31f.firebaseapp.com",
+  projectId: "new-me-7d31f",
+  storageBucket: "new-me-7d31f.firebasestorage.app",
+  messagingSenderId: "821542566744",
+  appId: "1:821542566744:web:77302e2cd3d527604d832d"
+};
+const allowedEmail = "Avancenamarychel@gmail.com".toLowerCase();
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+$("date").value = new Date().toISOString().slice(0,10);
+let currentUser = null;
+$("signIn").onclick = async () => { try { await signInWithPopup(auth,new GoogleAuthProvider()); } catch(e) { $("authStatus").textContent = e.message; } };
+$("signOut").onclick = () => signOut(auth);
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+  if (user && (user.email||"").toLowerCase() === allowedEmail) {
+    $("authStatus").textContent = "Signed in as " + user.email;
+    $("signIn").hidden = true; $("signOut").hidden = false;
+    await loadEntries();
+  } else {
+    if(user) { await signOut(auth); $("authStatus").textContent = "Please sign in using the authorized Google account."; }
+    else $("authStatus").textContent = "Not signed in.";
+    $("signIn").hidden = false; $("signOut").hidden = true;
+    $("entries").textContent = "Sign in to view your saved entries.";
+  }
+});
+$("dailyForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if(!currentUser || (currentUser.email||"").toLowerCase() !== allowedEmail) { $("saveStatus").textContent = "Please sign in first."; return; }
+  const data = {date:$("date").value,weight:$("weight").value,steps:$("steps").value,water:$("water").value,mood:$("mood").value,saved:$("saved").value,am:$("am").checked,spf:$("spf").checked,pm:$("pm").checked,body:$("body").checked,hair:$("hair").checked,move:$("move").checked,journal:$("journal").value,wishlist:$("wishlist").value,createdAt:serverTimestamp()};
+  try { await addDoc(collection(db,"users",currentUser.uid,"entries"),data); $("saveStatus").textContent = "Saved successfully."; await loadEntries(); }
+  catch(err) { $("saveStatus").textContent = "Could not save: " + err.message; }
+});
+async function loadEntries(){
+  try {
+    const q = query(collection(db,"users",currentUser.uid,"entries"),orderBy("date","desc"),limit(7));
+    const snap = await getDocs(q);
+    if(snap.empty){$("entries").textContent="No entries yet. Save your first daily check-in!";return;}
+    $("entries").innerHTML="";
+    snap.forEach(doc=>{
+      const d=doc.data(), div=document.createElement("div"); div.className="entry";
+      div.textContent = `${d.date||""} · Weight: ${d.weight||"—"} kg · Steps: ${d.steps||"—"} · Water: ${d.water||"—"} · Mood: ${d.mood||"—"}`;
+      $("entries").appendChild(div);
+    });
+  } catch(e) { $("entries").textContent = "Could not load entries: " + e.message; }
+}
+</script>
+</body></html>
