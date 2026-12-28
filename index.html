@@ -1,107 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The New Me</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3eafb">
+<title>The New Me — Lavender Wellness Catalog</title>
 <style>
-:root{--bg:#f7f3ed;--card:#fffdf9;--ink:#4b433b;--muted:#8c8176;--accent:#b99d82;--line:#e9dfd4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{padding:30px 18px;text-align:center;background:#eee6dc}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:2px;margin:0 0 8px;font-size:32px}.sub{color:var(--muted);font-size:13px;letter-spacing:1px}
-main{max-width:850px;margin:22px auto;padding:0 14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 14px #66553a0a}
-h2{font: normal 21px Georgia,serif;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:14px Arial}textarea{min-height:75px;resize:vertical}
-button{border:0;border-radius:22px;background:var(--accent);color:white;padding:12px 18px;font-weight:600;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#e8dfd5;color:var(--ink)}.status{font-size:13px;color:var(--muted);margin-top:10px}.checklist label{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px}.checklist input{width:auto}
-.entry{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.entry:last-child{border:0}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+:root{--ink:#49365c;--muted:#8d7b9d;--lav:#9a75c4;--deep:#704a98;--pale:#f5effb;--line:#e8dcf2;--white:#fff;--rose:#ead7e9}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#faf7fd,#f0e8f8);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1040px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 18px}.brand{font:italic 24px Georgia,serif;letter-spacing:.5px}.brand small{display:block;font:10px Arial;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px}.pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:#fff;color:var(--deep);font-size:12px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:32px 26px;min-height:290px;background:linear-gradient(115deg,#e6d9f2 0%,#f8f1fa 55%,#eadcf0 100%);display:flex;align-items:center;box-shadow:0 14px 38px #65438a14}.hero:before,.hero:after{content:"✿";position:absolute;color:#fff8;font-size:150px;right:6%;top:-30px}.hero:after{font-size:95px;right:28%;top:auto;bottom:-35px;color:#b28dc733}.hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--deep)}h1{font:normal clamp(34px,7vw,58px) Georgia,serif;line-height:1.03;margin:13px 0;color:#4f3769}.hero p{max-width:420px;color:#78658c;line-height:1.65;font-size:14px}.hero-art{position:absolute;right:8%;bottom:0;width:210px;height:245px;border-radius:110px 110px 20px 20px;background:linear-gradient(155deg,#fff9,#c8addb88);border:1px solid #fff9;display:flex;align-items:center;justify-content:center;color:#fff;font:italic 46px Georgia,serif;text-shadow:0 2px 10px #80609a66}.hero-art span{font-size:12px;letter-spacing:2px;position:absolute;bottom:24px;color:#70518b;text-shadow:none}
+@media(max-width:600px){.hero{padding:25px 20px;min-height:290px}.hero-art{right:-22px;width:145px;height:185px;opacity:.7}.hero-copy{max-width:80%}.hero p{font-size:13px}}
+.auth{margin:16px 0;padding:13px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.btn{border:0;border-radius:24px;padding:11px 18px;background:var(--deep);color:#fff;font-weight:600;font-size:12px}.btn.light{background:#eee5f6;color:var(--deep)}.tabs{display:flex;gap:8px;overflow:auto;padding:16px 0 8px}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--muted);padding:10px 16px;border-radius:30px;font-size:12px}.tab.active{background:var(--deep);color:white;border-color:var(--deep)}
+.section{display:none}.section.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 2px 13px}.heading h2{font:normal 25px Georgia,serif;margin:0}.heading p{font-size:11px;color:var(--muted);margin:5px 0 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 5px 20px #65438a0a}.card h3{font:normal 19px Georgia,serif;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.field{margin:12px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fdfbff;color:var(--ink);outline-color:var(--lav)}.field textarea{min-height:80px;resize:vertical}.big{font:normal 36px Georgia,serif;color:var(--deep);margin:8px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{padding:13px;border-radius:15px;background:var(--pale);text-align:center}.stat strong{display:block;font:normal 22px Georgia,serif}.stat span{font-size:10px;color:var(--muted)}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.calendar-head button{border:1px solid var(--line);background:#fff;border-radius:50%;width:34px;height:34px;color:var(--deep)}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dayname{text-align:center;font-size:10px;color:var(--muted);padding:7px 0}.day{min-height:58px;border-radius:11px;background:#fcfaff;border:1px solid #f0e8f6;padding:6px;font-size:11px;position:relative}.day.sun{background:#f1e7fa;border-color:#dfc9ef}.day.today{outline:2px solid var(--lav)}.day .num{font-weight:600}.day .wt{display:block;color:var(--deep);font-size:10px;margin-top:5px;font-weight:700}.day.empty{background:transparent;border:0}.history{display:flex;flex-direction:column;gap:9px}.history-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.history-row:last-child{border:0}.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{border-radius:18px;padding:17px;background:linear-gradient(145deg,#f4edf9,#fff);border:1px solid var(--line);min-height:132px}.tile .flower{font-size:25px}.tile h3{font:normal 18px Georgia,serif;margin:8px 0 5px}.tile p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}
+footer{text-align:center;padding:28px 8px;color:var(--muted);font:italic 13px Georgia,serif}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px 5px}.stat strong{font-size:19px}.catalog{grid-template-columns:1fr 1fr}.day{min-height:51px;padding:5px}.card{padding:15px}}
 </style>
 </head>
-<body>
-<header><h1>The New Me</h1><div class="sub">A LITTLE PROGRESS, EVERY DAY</div></header>
+<body><div class="wrap">
+<div class="top"><div class="brand">The New Me<small>my wellness & glow-up journal</small></div><span class="pill">✿ a softer, stronger me</span></div>
+<header class="hero"><div class="hero-copy"><div class="eyebrow">the journey is yours</div><h1>Bloom into<br>your best self.</h1><p>A little progress, a little self-love, and a fresh start every day. Track your wellness journey one Sunday at a time.</p></div><div class="hero-art">✿<span>GLOW • GROW • BLOOM</span></div></header>
+<div class="auth"><span id="authStatus">Sign in with your authorized Google account to access your saved progress.</span><div><button class="btn" id="signIn">Sign in with Google</button><button class="btn light" id="signOut" hidden>Sign out</button></div></div>
+<nav class="tabs"><button class="tab active" data-tab="journey">My Journey</button><button class="tab" data-tab="calendar">Weight Calendar</button><button class="tab" data-tab="history">Progress History</button><button class="tab" data-tab="glow">Glow-up Catalog</button></nav>
 <main>
-<section class="card">
-<h2>Welcome to your glow-up journal</h2>
-<p style="color:var(--muted);font-size:14px">Sign in with your Google account to save your daily progress across your devices.</p>
-<button id="signIn">Sign in with Google</button><button id="signOut" class="secondary" hidden>Sign out</button>
-<div id="authStatus" class="status">Not signed in.</div>
-</section>
-<form id="dailyForm">
-<section class="card"><h2>Daily check-in</h2><div class="grid">
-<div><label for="date">Date</label><input id="date" type="date" required></div>
-<div><label for="weight">Weight (kg)</label><input id="weight" type="number" step="0.1" placeholder="e.g. 60"></div>
-<div><label for="steps">Steps</label><input id="steps" type="number" min="0" placeholder="e.g. 6000"></div>
-<div><label for="water">Water (glasses)</label><input id="water" type="number" min="0" placeholder="e.g. 8"></div>
-<div><label for="mood">Mood</label><select id="mood"><option value="">Choose mood</option><option>Happy</option><option>Calm</option><option>Motivated</option><option>Tired</option><option>Stressed</option></select></div>
-<div><label for="saved">Money saved (₱)</label><input id="saved" type="number" min="0" placeholder="e.g. 100"></div>
+<section class="section active" id="journey">
+<div class="heading"><div><h2>My weight-loss journey</h2><p>Celebrate consistency, not perfection.</p></div></div>
+<div class="stats"><div class="stat"><strong id="currentWeight">—</strong><span>latest weight (kg)</span></div><div class="stat"><strong id="goalWeight">55</strong><span>goal weight (kg)</span></div><div class="stat"><strong id="toGoal">—</strong><span>kg to goal</span></div></div>
+<div class="grid" style="margin-top:13px">
+<div class="card"><h3>✿ Sunday weigh-in</h3><p class="muted">Add one weigh-in each Sunday. Your entries will appear on the calendar and in your history.</p><form id="weightForm"><div class="field"><label for="weightDate">Date (Sunday only)</label><input id="weightDate" type="date" required></div><div class="field"><label for="weightValue">Your weight in kg</label><input id="weightValue" type="number" min="20" max="300" step=".1" placeholder="e.g. 60.0" required></div><div class="field"><label for="goalValue">Goal weight in kg</label><input id="goalValue" type="number" min="20" max="300" step=".1" value="55"></div><button class="btn" type="submit">Save my weigh-in</button><div class="muted" id="saveStatus" role="status"></div></form></div>
+<div class="card"><h3>Your little milestones</h3><p class="muted">Your progress is made of small steps. Keep showing up for yourself.</p><div class="big" id="progressText">Every step counts ✿</div><div class="muted" id="progressNote">Your latest saved weigh-in will appear here after you sign in.</div><div style="height:1px;background:var(--line);margin:16px 0"></div><p class="muted">A gentle reminder: drink water, move your body in ways you enjoy, eat nourishing meals, and give yourself grace.</p></div>
 </div></section>
-<section class="card"><h2>Skincare & beauty</h2><div class="checklist">
-<label><input type="checkbox" id="am"> Morning skincare</label>
-<label><input type="checkbox" id="spf"> Sunscreen</label>
-<label><input type="checkbox" id="pm"> Evening skincare</label>
-<label><input type="checkbox" id="body"> Body care / lotion</label>
-<label><input type="checkbox" id="hair"> Hair care</label>
-<label><input type="checkbox" id="move"> Exercise or movement</label>
+<section class="section" id="calendar"><div class="heading"><div><h2>My weight calendar</h2><p>Sundays are highlighted. Saved weights show on their dates.</p></div></div><div class="card"><div class="calendar-head"><button id="prevMonth" aria-label="Previous month">‹</button><h3 id="monthLabel" style="margin:0;font:normal 20px Georgia,serif"></h3><button id="nextMonth" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendarGrid"></div><p class="muted" id="selectedInfo" style="margin:14px 0 0">Choose a date to view your entry.</p></div></section>
+<section class="section" id="history"><div class="heading"><div><h2>My progress history</h2><p>Your saved Sunday weigh-ins, from newest to oldest.</p></div></div><div class="card"><div class="history" id="historyList"><p class="muted">Sign in to see your saved progress.</p></div></div></section>
+<section class="section" id="glow"><div class="heading"><div><h2>The glow-up catalog</h2><p>Little rituals for your mind, body, and confidence.</p></div></div><div class="catalog">
+<div class="tile"><div class="flower">🪻</div><h3>Move with love</h3><p>Choose gentle walks, stretching, dancing, or a workout you enjoy. Celebrate how your body feels.</p></div>
+<div class="tile"><div class="flower">💧</div><h3>Hydration ritual</h3><p>Keep water nearby and sip throughout the day. Small habits add up.</p></div>
+<div class="tile"><div class="flower">🥗</div><h3>Nourish yourself</h3><p>Build satisfying meals with protein, vegetables, fruit, and foods you love.</p></div>
+<div class="tile"><div class="flower">🧴</div><h3>Skincare moment</h3><p>Keep your routine gentle and consistent: cleanse, moisturize, and protect with SPF.</p></div>
+<div class="tile"><div class="flower">🌷</div><h3>Self-love journal</h3><p>Write one thing you are proud of today, no matter how small it feels.</p></div>
+<div class="tile"><div class="flower">🌙</div><h3>Rest & reset</h3><p>Give yourself time to rest. Progress also happens when you recover.</p></div>
 </div></section>
-<section class="card"><h2>Mindset & notes</h2>
-<label for="journal">What went well today? What would you like to improve?</label><textarea id="journal" placeholder="Write a little note to yourself..."></textarea>
-<label for="wishlist">Beauty, fitness or shopping wishlist</label><textarea id="wishlist" placeholder="Add ideas and things to plan for..."></textarea>
-<button type="submit">Save today's progress</button><div id="saveStatus" class="status"></div>
-</section>
-</form>
-<section class="card"><h2>Recent progress</h2><div id="entries" class="status">Sign in to view your saved entries.</div></section>
-</main>
-<footer>THE NEW ME · YOUR JOURNEY, YOUR PACE</footer>
+</main><footer>✿ The New Me · progress over perfection · be kind to yourself ✿</footer></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyB5r4-MnbTAX-3afzyc9pZXlOi-oRxVjW0",
-  authDomain: "new-me-7d31f.firebaseapp.com",
-  projectId: "new-me-7d31f",
-  storageBucket: "new-me-7d31f.firebasestorage.app",
-  messagingSenderId: "821542566744",
-  appId: "1:821542566744:web:77302e2cd3d527604d832d"
-};
-const allowedEmail = "Avancenamarychel@gmail.com".toLowerCase();
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-const $ = id => document.getElementById(id);
-$("date").value = new Date().toISOString().slice(0,10);
-let currentUser = null;
-$("signIn").onclick = async () => { try { await signInWithPopup(auth,new GoogleAuthProvider()); } catch(e) { $("authStatus").textContent = e.message; } };
-$("signOut").onclick = () => signOut(auth);
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
-  if (user && (user.email||"").toLowerCase() === allowedEmail) {
-    $("authStatus").textContent = "Signed in as " + user.email;
-    $("signIn").hidden = true; $("signOut").hidden = false;
-    await loadEntries();
-  } else {
-    if(user) { await signOut(auth); $("authStatus").textContent = "Please sign in using the authorized Google account."; }
-    else $("authStatus").textContent = "Not signed in.";
-    $("signIn").hidden = false; $("signOut").hidden = true;
-    $("entries").textContent = "Sign in to view your saved entries.";
-  }
-});
-$("dailyForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  if(!currentUser || (currentUser.email||"").toLowerCase() !== allowedEmail) { $("saveStatus").textContent = "Please sign in first."; return; }
-  const data = {date:$("date").value,weight:$("weight").value,steps:$("steps").value,water:$("water").value,mood:$("mood").value,saved:$("saved").value,am:$("am").checked,spf:$("spf").checked,pm:$("pm").checked,body:$("body").checked,hair:$("hair").checked,move:$("move").checked,journal:$("journal").value,wishlist:$("wishlist").value,createdAt:serverTimestamp()};
-  try { await addDoc(collection(db,"users",currentUser.uid,"entries"),data); $("saveStatus").textContent = "Saved successfully."; await loadEntries(); }
-  catch(err) { $("saveStatus").textContent = "Could not save: " + err.message; }
-});
-async function loadEntries(){
-  try {
-    const q = query(collection(db,"users",currentUser.uid,"entries"),orderBy("date","desc"),limit(7));
-    const snap = await getDocs(q);
-    if(snap.empty){$("entries").textContent="No entries yet. Save your first daily check-in!";return;}
-    $("entries").innerHTML="";
-    snap.forEach(doc=>{
-      const d=doc.data(), div=document.createElement("div"); div.className="entry";
-      div.textContent = `${d.date||""} · Weight: ${d.weight||"—"} kg · Steps: ${d.steps||"—"} · Water: ${d.water||"—"} · Mood: ${d.mood||"—"}`;
-      $("entries").appendChild(div);
-    });
-  } catch(e) { $("entries").textContent = "Could not load entries: " + e.message; }
-}
-</script>
-</body></html>
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,addDoc,getDocs,query,orderBy,limit,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const cfg={apiKey:"AIzaSyB5r4-MnbTAX-3afzyc9pZXlOi-oRxVjW0",authDomain:"new-me-7d31f.firebaseapp.com",projectId:"new-me-7d31f",storageBucket:"new-me-7d31f.firebasestorage.app",messagingSenderId:"821542566744",appId:"1:821542566744:web:77302e2cd3d527604d832d"};
+const allowed="Avancenamarychel@gmail.com".toLowerCase(),app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+let user=null,records=[],viewDate=new Date(),selectedDate=new Date().toISOString().slice(0,10),goal=55;
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="calendar")renderCalendar()}));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+$("weightDate").value=today();
+$("signIn").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("authStatus").textContent=e.message}};
+$("signOut").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{user=u;if(u&&(u.email||"").toLowerCase()===allowed){$("authStatus").textContent="Signed in as "+u.email;$("signIn").hidden=true;$("signOut").hidden=false;await load()}else{if(u){await signOut(auth);$("authStatus").textContent="Please use the authorized Google account to access your saved progress."}else{$("authStatus").textContent="Sign in with your authorized Google account to access your saved progress.";$("signIn").hidden=false;$("signOut").hidden=true}}});
+async function load(){try{const snap=await getDocs(query(collection(db,"users",user.uid,"entries"),orderBy("date","desc"),limit(500)));records=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){$("authStatus").textContent="Could not load saved progress: "+e.message}}
+$("weightForm").onsubmit=async e=>{e.preventDefault();const date=$("weightDate").value,w=Number($("weightValue").value),d=new Date(date+"T12:00:00");if(d.getDay()!==0){$("saveStatus").textContent="Please choose a Sunday for your weekly weigh-in.";return}if(!user){$("saveStatus").textContent="Please sign in first.";return}goal=Number($("goalValue").value)||55;try{await addDoc(collection(db,"users",user.uid,"entries"),{kind:"daily",date,weight:String(w),createdAt:serverTimestamp()});$("saveStatus").textContent="Your Sunday weigh-in has been saved.";await load()}catch(err){$("saveStatus").textContent="Could not save: "+err.message}};
+function render(){const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));const latest=rows[0];$("currentWeight").textContent=latest?Number(latest.weight).toFixed(1):"—";$("goalWeight").textContent=goal;$("goalValue").value=goal;$("toGoal").textContent=latest?Math.max(0,Number(latest.weight)-goal).toFixed(1):"—";$("progressText").textContent=latest?(Number(latest.weight)<=goal?"You reached your goal! ✿":"One step at a time ✿"):"Every step counts ✿";$("progressNote").textContent=latest?"Latest entry: "+latest.date+" · "+Number(latest.weight).toFixed(1)+" kg":"Your latest saved weigh-in will appear here.";renderHistory();renderCalendar()}
+function renderHistory(){const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));$("historyList").innerHTML=rows.length?rows.map(x=>'<div class="history-row"><span>'+x.date+'</span><strong>'+Number(x.weight).toFixed(1)+' kg</strong></div>').join(""):'<p class="muted">No weigh-ins yet. Your Sunday entries will appear here.</p>'}
+function renderCalendar(){const y=viewDate.getFullYear(),m=viewDate.getMonth();$("monthLabel").textContent=new Date(y,m,1).toLocaleDateString("en",{month:"long",year:"numeric"});const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),weights=new Map(records.filter(x=>x.weight&&x.date).map(x=>[x.date,x.weight]));let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>'<div class="dayname">'+x+'</div>').join("");for(let i=0;i<first;i++)html+='<div class="day empty"></div>';for(let n=1;n<=days;n++){const date=y+"-"+String(m+1).padStart(2,"0")+"-"+String(n).padStart(2,"0"),sun=new Date(y,m,n).getDay()===0,wt=weights.get(date);html+='<div class="day '+(sun?"sun ":"")+(date===today()?"today":"")+'" data-date="'+date+'"><span class="num">'+n+'</span>'+(wt?'<span class="wt">'+Number(wt).toFixed(1)+' kg</span>':"")+'</div>'} $("calendarGrid").innerHTML=html;document.querySelectorAll(".day[data-date]").forEach(el=>el.onclick=()=>{selectedDate=el.dataset.date;const w=weights.get(selectedDate);$("selectedInfo").textContent=w?"Your weigh-in on "+selectedDate+": "+Number(w).toFixed(1)+" kg":"No weigh-in saved for "+selectedDate+".";});const current=weights.get(selectedDate);$("selectedInfo").textContent=current?"Your weigh-in on "+selectedDate+": "+Number(current).toFixed(1)+" kg":"Choose a date to view your entry."}
+$("prevMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};$("nextMonth").onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};
+renderCalendar();
+</script></body></html>
