@@ -175,7 +175,7 @@ function showDailyVerse(){
 }
 showDailyVerse();
 
-let voiceEnabled=false;
+let voiceEnabled=true;
 function greetingText(){
  const h=new Date().getHours();
  const hello=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
@@ -278,17 +278,12 @@ document.addEventListener("pointerdown",()=>{
   speakGreeting();
  }
 },{capture:true});
-$("enableVoice").onclick=()=>{
- voiceEnabled=true;
- try{localStorage.setItem("newMeVoiceEnabled","yes")}catch(e){}
- $("enableVoice").textContent="Voice briefing enabled ✓";
- speakGreeting();
-};
+$("enableVoice").onclick=()=>{voiceEnabled=true;speakGreeting();};
 $("replayVoice").onclick=speakGreeting;
-try{
- voiceEnabled=localStorage.getItem("newMeVoiceEnabled")==="yes";
- if(voiceEnabled){$("enableVoice").textContent="Voice briefing enabled ✓";}
-}catch(e){}
+// Chloera briefing is enabled automatically; Safari may still require a page tap to start audio.
+voiceEnabled=true;
+$("enableVoice").textContent="Chloera greeting is automatic ✓";
+$("enableVoice").style.display="none";
 
 
 $("weightDate").value=today();
