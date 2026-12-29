@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ffe7f1"/><stop offset=".48" stop-color="#f7e8ff"/><stop offset="1" stop-color="#e4f0ff"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ffb8d8"/><stop offset="1" stop-color="#e47eaf"/></linearGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#9a5b48"/><stop offset=".55" stop-color="#57302f"/><stop offset="1" stop-color="#2c1d2c"/></linearGradient>
+ <radialGradient id="skin" cx=".35" cy=".25"><stop stop-color="#fff0df"/><stop offset=".75" stop-color="#ffd0b7"/><stop offset="1" stop-color="#eaa18e"/></radialGradient>
+ <linearGradient id="card" x2="0" y2="1"><stop stop-color="#fffafd"/><stop offset="1" stop-color="#f3e7fb"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+ <g id="doll">
+  <ellipse cx="0" cy="102" rx="53" ry="9" fill="#9b719d" opacity=".18" filter="url(#shadow)"/>
+  <path d="M-49 4Q-61-73 0-76Q62-72 50 9L44 73Q25 94 18 62H-18Q-35 91-46 65Z" fill="url(#hair)"/>
+  <path d="M-37 48Q-28 28-18 32Q0 42 18 32Q31 28 39 49L52 104H-52Z" fill="url(#pink)" stroke="#fff" stroke-width="4"/>
+  <ellipse cy="-10" rx="42" ry="49" fill="url(#skin)" stroke="#fff" stroke-width="4"/>
+  <path d="M-42-13Q-49-75 0-72Q49-69 43-12Q26-33 15-33Q0-15-15-34Q-28-21-42-13" fill="url(#hair)"/>
+  <ellipse cx="-15" cy="-8" rx="9" ry="13" fill="#fff"/><ellipse cx="15" cy="-8" rx="9" ry="13" fill="#fff"/>
+  <ellipse cx="-14" cy="-6" rx="5.5" ry="9" fill="#65415c"/><ellipse cx="16" cy="-6" rx="5.5" ry="9" fill="#65415c"/>
+  <circle cx="-12" cy="-10" r="3" fill="#fff"/><circle cx="18" cy="-10" r="3" fill="#fff"/>
+  <path d="M-25-27q10-7 19 0M7-27q10-7 19 0" fill="none" stroke="#563544" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="-27" cy="14" rx="8" ry="4" fill="#f28ca8" opacity=".65"/><ellipse cx="27" cy="14" rx="8" ry="4" fill="#f28ca8" opacity=".65"/>
+  <path d="M-7 24q7 8 14 0" fill="none" stroke="#b75b72" stroke-width="3" stroke-linecap="round"/>
+  <path d="M-8-56q-22-25-34-7q-5 22 31 23q30 19 42-2q8-22-17-23Z" fill="#ff8fbd" stroke="#fff" stroke-width="3"/>
+  <circle cy="-48" r="6" fill="#ffe6f0"/>
+ </g>
+</defs>
+<rect width="1200" height="980" rx="44" fill="url(#bg)"/>
+<g fill="#fff" opacity=".65"><circle cx="85" cy="90" r="34"/><circle cx="1110" cy="130" r="27"/><circle cx="1060" cy="900" r="38"/><circle cx="120" cy="850" r="26"/></g>
+<text x="600" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#a55f91" letter-spacing="5">DREAM IT · PLAN IT · ACHIEVE IT</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="72" font-weight="bold" fill="#d85f9e" stroke="#fff" stroke-width="3" paint-order="stroke">2027 VISION BOARD</text>
+<text x="600" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-style="italic" fill="#805b92">My year to bloom into the happiest, healthiest me ♡</text>
+<!-- six dreamy goal panels -->
+<g>
+ <rect x="35" y="225" width="355" height="300" rx="30" fill="url(#card)" stroke="#fff" stroke-width="7"/>
+ <rect x="422" y="225" width="355" height="300" rx="30" fill="url(#card)" stroke="#fff" stroke-width="7"/>
+ <rect x="809" y="225" width="355" height="300" rx="30" fill="url(#card)" stroke="#fff" stroke-width="7"/>
+ <rect x="35" y="560" width="355" height="300" rx="30" fill="url(#card)" stroke="#fff" stroke-width="7"/>
+ <rect x="422" y="560" width="355" height="300" rx="30" fill="url(#card)" stroke="#fff" stroke-width="7"/>
+ <rect x="809" y="560" width="355" height="300" rx="30" fill="url(#card)" stroke="#fff" stroke-width="7"/>
+</g>
+<g transform="translate(210 370) scale(.88)"><use href="#doll"/><path d="M-62 88h124" stroke="#e5a2c8" stroke-width="7" stroke-linecap="round"/><path d="M-72 74l-18 16m170-16 18 16" stroke="#e5a2c8" stroke-width="9" stroke-linecap="round"/></g>
+<g transform="translate(600 370) scale(.88)"><use href="#doll"/><path d="M-54 91q-20-20-12-42m120 42q20-20 12-42" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="-82" cy="28" r="10" fill="#fff" opacity=".7"/><circle cx="82" cy="28" r="10" fill="#fff" opacity=".7"/></g>
+<g transform="translate(985 370) scale(.88)"><use href="#doll"/><path d="M-60 90h120" stroke="#d2a4d6" stroke-width="7" stroke-linecap="round"/><path d="M-70 10l-15-15m170 15 15-15" stroke="#dba6c8" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(210 705) scale(.88)"><use href="#doll"/><path d="M-65 87q-20-40 5-50m125 50q20-40-5-50" fill="none" stroke="#fff" stroke-width="8"/><path d="M-85 20l-15-18m185 18 15-18" stroke="#e8a0c2" stroke-width="6"/></g>
+<g transform="translate(600 705) scale(.88)"><use href="#doll"/><path d="M-75 78q-12-30 10-48m130 48q12-30-10-48" fill="none" stroke="#fff" stroke-width="8"/><path d="M-85 8h-18m188 0h18" stroke="#d8a7d4" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(985 705) scale(.88)"><use href="#doll"/><path d="M-60 91h120" stroke="#e4a5c9" stroke-width="7" stroke-linecap="round"/><circle cx="-75" cy="34" r="12" fill="#e77c9d"/><circle cx="75" cy="34" r="12" fill="#89bd91"/></g>
+<g font-family="Georgia,serif" text-anchor="middle" fill="#75466f">
+ <text x="212" y="478" font-size="25" font-weight="bold">FIT &amp; HEALTHY</text><text x="212" y="506" font-size="17">Move more · feel stronger · glow</text>
+ <text x="600" y="478" font-size="25" font-weight="bold">GLOWING SKIN</text><text x="600" y="506" font-size="17">Skincare · water · self-care</text>
+ <text x="986" y="478" font-size="25" font-weight="bold">FASHION &amp; CONFIDENCE</text><text x="986" y="506" font-size="17">Love my body · wear what I love</text>
+ <text x="212" y="813" font-size="25" font-weight="bold">TRAVEL &amp; LOVE</text><text x="212" y="841" font-size="17">Visit Australia · make memories</text>
+ <text x="600" y="813" font-size="25" font-weight="bold">PEACE OF MIND</text><text x="600" y="841" font-size="17">Pray · rest · choose joy</text>
+ <text x="986" y="813" font-size="25" font-weight="bold">HEALTHY LIFESTYLE</text><text x="986" y="841" font-size="17">Nourish my body · sleep well</text>
+</g>
+<text x="600" y="925" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-style="italic" fill="#a55f91">“I can do it — one beautiful step at a time.” ♡</text>
+</svg>
