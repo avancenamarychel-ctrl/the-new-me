@@ -184,13 +184,13 @@ function speakGreeting(){
   const utterance=new SpeechSynthesisUtterance(greetingText());
   const voices=synth.getVoices();
   const british=voices.filter(v=>/^en-GB/i.test(v.lang));
-  const preferred=british.find(v=>/daniel|oliver|arthur|alfie|male|google uk english male/i.test(v.name))
+  const preferred=british.find(v=>/google uk english male|male|ryan|george|oliver|arthur|alfie|daniel/i.test(v.name))
    ||british.find(v=>/english.*(uk|britain)|uk english/i.test(v.name))
    ||british[0];
   if(preferred){utterance.voice=preferred;utterance.lang=preferred.lang;}
   else{utterance.lang="en-GB";}
-  utterance.rate=0.88; utterance.pitch=0.78; utterance.volume=1;
-  utterance.onstart=()=>{$("voiceStatus").textContent="Classic British assistant voice active. Good to have you back, Mary.";};
+  utterance.rate=1.02; utterance.pitch=1.04; utterance.volume=1;
+  utterance.onstart=()=>{$("voiceStatus").textContent="Friendly British voice active. Good to have you back, Mary.";};
   utterance.onerror=()=>{$("voiceStatus").textContent="Your browser blocked voice playback. Tap Replay greeting to hear your briefing.";};
   synth.speak(utterance);
  }catch(e){$("voiceStatus").textContent="Tap Replay greeting to hear your daily briefing."}
