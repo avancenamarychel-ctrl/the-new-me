@@ -238,27 +238,36 @@ function speakGreeting(){
  }catch(e){}
 }
 let chloeraWaitingForTap=false;
+let chloeraGreetingStarted=false;
 function startDailyBriefing(){
- if(voiceEnabled){
-  chloeraWaitingForTap=true;
-  setTimeout(()=>{if(chloeraWaitingForTap)speakGreeting();},1100);
- }
+ if(!voiceEnabled||chloeraGreetingStarted)return;
+ chloeraWaitingForTap=true;
+ setTimeout(()=>{
+  if(chloeraWaitingForTap){
+   chloeraGreetingStarted=true;
+   speakGreeting();
+  }
+ },1200);
 }
-document.addEventListener("pointerdown",()=>{
- if(voiceEnabled&&chloeraWaitingForTap){
-  chloeraWaitingForTap=false;
-  speakGreeting();
- }
-},{capture:true});
-// Chloera starts her greeting automatically when the dashboard opens.
+function chloeraUserInteraction(){
+ if(!voiceEnabled||!chloeraWaitingForTap||chloeraGreetingStarted)return;
+ chloeraWaitingForTap=false;
+ chloeraGreetingStarted=true;
+ speakGreeting();
+}
+document.addEventListener("pointerup",chloeraUserInteraction,{capture:true});
+document.addEventListener("touchend",chloeraUserInteraction,{capture:true,passive:true});
+document.addEventListener("click",chloeraUserInteraction,{capture:true});
+// Start the greeting independently of Google sign-in or Firestore loading.
 voiceEnabled=true;
+startDailyBriefing();
 
 
 $("weightDate").value=today();
 $("signIn").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("authStatus").textContent=e.message}};
 $("signOut").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async u=>{user=u;if(u&&(u.email||"").toLowerCase()===allowed){$("authStatus").textContent="Signed in as "+u.email;$("signIn").hidden=true;$("signOut").hidden=false;await load()}else{if(u){await signOut(auth);$("authStatus").textContent="Please use the authorized Google account to access your saved progress."}else{$("authStatus").textContent="Sign in with your authorized Google account to access your saved progress.";$("signIn").hidden=false;$("signOut").hidden=true}}});
-async function load(){try{const snap=await getDocs(query(collection(db,"users",user.uid,"entries"),orderBy("date","desc"),limit(500)));records=snap.docs.map(d=>({id:d.id,...d.data()}));render();startDailyBriefing()}catch(e){$("authStatus").textContent="Could not load saved progress: "+e.message}}
+async function load(){try{const snap=await getDocs(query(collection(db,"users",user.uid,"entries"),orderBy("date","desc"),limit(500)));records=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){$("authStatus").textContent="Could not load saved progress: "+e.message}}
 $("weightForm").onsubmit=async e=>{e.preventDefault();const date=$("weightDate").value,w=Number($("weightValue").value),d=new Date(date+"T12:00:00");if(d.getDay()!==0){$("saveStatus").textContent="Please choose a Sunday for your weekly weigh-in.";return}if(!user){$("saveStatus").textContent="Please sign in first.";return}goal=Number($("goalValue").value)||55;try{await addDoc(collection(db,"users",user.uid,"entries"),{kind:"daily",date,weight:String(w),createdAt:serverTimestamp()});$("saveStatus").textContent="Your Sunday weigh-in has been saved.";await load()}catch(err){$("saveStatus").textContent="Could not save: "+err.message}};
 function render(){const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));const latest=rows[0];$("currentWeight").textContent=latest?Number(latest.weight).toFixed(1):"—";$("goalWeight").textContent=goal;$("dashWeight").textContent=latest?Number(latest.weight).toFixed(1):"—";$("dashGoal").textContent=goal+" kg";$("dashToGoal").textContent=latest?Math.max(0,Number(latest.weight)-goal).toFixed(1):"—";$("goalValue").value=goal;$("toGoal").textContent=latest?Math.max(0,Number(latest.weight)-goal).toFixed(1):"—";$("progressText").textContent=latest?(Number(latest.weight)<=goal?"You reached your goal! ✿":"One step at a time ✿"):"Every step counts ✿";$("progressNote").textContent=latest?"Latest entry: "+latest.date+" · "+Number(latest.weight).toFixed(1)+" kg":"Your latest saved weigh-in will appear here.";renderHistory();renderCalendar();renderExtra()}
 function renderHistory(){const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));$("historyList").innerHTML=rows.length?rows.map(x=>'<div class="history-row"><span>'+esc(x.date)+'</span><strong>'+Number(x.weight).toFixed(1)+' kg</strong>'+entryActions(x)+'</div>').join(""):'<p class="muted">No weigh-ins yet. Your Sunday entries will appear here.</p>'}
