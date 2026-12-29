@@ -235,8 +235,8 @@ function speakGreeting(){
   if(preferred){utterance.voice=preferred;utterance.lang=preferred.lang;}
   else{utterance.lang="en-PH";}
   utterance.rate=1.02; utterance.pitch=1.22; utterance.volume=1;
-  utterance.onstart=()=>{$("voiceStatus").textContent="Chloera is online — your cheerful little welcome buddy! ✨";};
-  utterance.onerror=()=>{$("voiceStatus").textContent="Your browser blocked voice playback. Tap Replay greeting to hear your briefing.";};
+  utterance.onstart=()=>{chloeraWaitingForTap=false;$("voiceStatus").textContent="Chloera is online — your cheerful little welcome buddy! ✨";};
+  utterance.onerror=()=>{chloeraWaitingForTap=voiceEnabled;$("voiceStatus").textContent="Tap anywhere on the page to let Chloera speak.";};
   synth.speak(utterance);
  }catch(e){$("voiceStatus").textContent="Tap Replay greeting to hear your daily briefing."}
 }
@@ -265,7 +265,19 @@ if("speechSynthesis" in window){
 $("refreshChloeraVoices").onclick=()=>{if("speechSynthesis" in window){window.speechSynthesis.getVoices();const found=populateChloeraVoices();$("voiceStatus").textContent=found?"Voice list refreshed. Choose one and tap Preview voice.":"Your browser has not provided any voices yet. Try opening this page in Chrome."; }};
 $("chloeraVoiceSelect").onchange=()=>{const list=window.speechSynthesis.getVoices();const english=list.filter(x=>/^en/i.test(x.lang));const voices=english.length?english:list;const v=voices[$("chloeraVoiceSelect").selectedIndex];if(v){try{localStorage.setItem("chloeraVoiceChoice",v.name+"|"+v.lang)}catch(e){}}};
 $("previewChloeraVoice").onclick=()=>{const list=window.speechSynthesis.getVoices();const english=list.filter(x=>/^en/i.test(x.lang));const voices=english.length?english:list;const u=new SpeechSynthesisUtterance("Hi! I'm Chloera! Yay, let's have a lovely day together!");const v=voices[$("chloeraVoiceSelect").selectedIndex];if(v){u.voice=v;u.lang=v.lang;}u.rate=1.02;u.pitch=1.22;u.volume=1;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);};
-function startDailyBriefing(){if(voiceEnabled){setTimeout(speakGreeting,1100);}}
+let chloeraWaitingForTap=false;
+function startDailyBriefing(){
+ if(voiceEnabled){
+  chloeraWaitingForTap=true;
+  setTimeout(()=>{if(chloeraWaitingForTap)speakGreeting();},1100);
+ }
+}
+document.addEventListener("pointerdown",()=>{
+ if(voiceEnabled&&chloeraWaitingForTap){
+  chloeraWaitingForTap=false;
+  speakGreeting();
+ }
+},{capture:true});
 $("enableVoice").onclick=()=>{
  voiceEnabled=true;
  try{localStorage.setItem("newMeVoiceEnabled","yes")}catch(e){}
