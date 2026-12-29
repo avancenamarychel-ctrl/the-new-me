@@ -214,6 +214,7 @@ function populateChloeraVoices(){
  select.innerHTML="";
  voices.forEach((v,i)=>{const opt=document.createElement("option");opt.value=String(i);opt.textContent=v.name+" ("+v.lang+")";select.appendChild(opt);});
  let index=voices.findIndex(v=>v.name+"|"+v.lang===saved);
+  if(index<0)index=voices.findIndex(v=>/samantha/i.test(v.name)&&/^en-AU/i.test(v.lang));
  if(index<0)index=voices.findIndex(v=>/^en-PH/i.test(v.lang));
  if(index<0)index=voices.findIndex(v=>/female|samantha|ava|jenny|aria|zira|karen|moira|tessa|serena|susan|victoria|kate|allison|siri/i.test(v.name));
  if(index<0)index=voices.findIndex(v=>/^en-US/i.test(v.lang));
