@@ -41,7 +41,7 @@ footer{text-align:center;padding:28px 8px;color:var(--muted);font:italic 13px Ge
 <section class="section active" id="dashboard">
 <div class="welcome"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Welcome, Mary.</h1><p>A little planning goes a long way.</p></div><button class="btn" data-go="journey">＋ New entry</button></div>
 <div class="dashboard-grid"><div class="month-cover"><div class="cover-kicker">YOUR MONTH, YOUR MOMENT</div><div class="cover-title" id="coverMonth">December</div><div class="cover-sub">A season to bloom into yourself.</div><div class="cover-flower">✿</div></div>
-<div class="daily-edit card"><div class="daily-heading"><div><div class="eyebrow">YOUR DAILY EDIT</div><h2>Good morning, Mary.</h2></div><span class="pill">Today ✿</span></div><div class="quote-box"><small>✝ DAILY BIBLE VERSE</small><p id="dailyVerseText">“This is the day which the LORD hath made; we will rejoice and be glad in it.”</p><small id="dailyVerseReference" style="display:block;margin-top:8px;text-align:right">Psalm 118:24 · KJV</small></div>
+<div class="daily-edit card"><div class="daily-heading"><div><div class="eyebrow">YOUR DAILY EDIT</div><h2>Good morning, Mary.</h2></div><span class="pill">Today ✿</span></div><div class="quote-box"><small>✝ DAILY CATHOLIC BIBLE VERSE</small><p id="dailyVerseText">“This is the day which the LORD hath made; we will rejoice and be glad in it.”</p><small id="dailyVerseReference" style="display:block;margin-top:8px;text-align:right">Psalm 118:24 · Douay-Rheims</small></div>
 <div class="daily-tiles"><button class="daily-tile" data-go="journey"><small>WEIGHT JOURNEY</small><strong>Sunday check-in</strong><span>Keep your progress growing ↗</span></button><button class="daily-tile" data-go="glow"><small>SELF-CARE</small><strong>Glow-up rituals</strong><span>Make a little time for you ↗</span></button><button class="daily-tile" data-go="calendar"><small>WEEKLY GOAL</small><strong>One step at a time</strong><span>See your weight calendar ↗</span></button><button class="daily-tile" data-go="history"><small>YOUR PROGRESS</small><strong>Every effort counts</strong><span>Review your history ↗</span></button></div>
 <div class="daily-actions"><button class="pill" data-go="glow">Personalize</button><button class="pill" data-go="journey">Add a weigh-in</button><button class="pill" data-go="calendar">View calendar</button></div></div></div>
 <div class="heading"><div><h2>Today’s progress</h2><p>Your little steps become beautiful changes.</p></div></div>
@@ -83,43 +83,43 @@ let user=null,records=[],viewDate=new Date(),selectedDate=new Date().toISOString
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.go)));function showTab(id){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));document.querySelectorAll(".section").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="calendar")renderCalendar();window.scrollTo({top:0,behavior:"smooth"})}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const dailyVerses=[
-["This is the day which the LORD hath made; we will rejoice and be glad in it.","Psalm 118:24"],
-["I can do all things through Christ which strengtheneth me.","Philippians 4:13"],
-["The LORD is my shepherd; I shall not want.","Psalm 23:1"],
-["Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.","Joshua 1:9"],
-["Trust in the LORD with all thine heart; and lean not unto thine own understanding.","Proverbs 3:5"],
-["Fear thou not; for I am with thee: be not dismayed; for I am thy God.","Isaiah 41:10"],
-["The LORD is good, a strong hold in the day of trouble; and he knoweth them that trust in him.","Nahum 1:7"],
-["Let all your things be done with charity.","1 Corinthians 16:14"],
-["And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.","Philippians 4:7"],
-["Commit thy works unto the LORD, and thy thoughts shall be established.","Proverbs 16:3"],
-["We love him, because he first loved us.","1 John 4:19"],
-["The LORD shall fight for you, and ye shall hold your peace.","Exodus 14:14"],
-["But they that wait upon the LORD shall renew their strength.","Isaiah 40:31"],
-["Rejoice in the Lord alway: and again I say, Rejoice.","Philippians 4:4"],
-["Cast thy burden upon the LORD, and he shall sustain thee.","Psalm 55:22"],
-["With God all things are possible.","Matthew 19:26"],
-["Give thanks unto the LORD; for he is good: for his mercy endureth for ever.","Psalm 107:1"],
-["The LORD is nigh unto them that are of a broken heart.","Psalm 34:18"],
-["Let us not be weary in well doing: for in due season we shall reap, if we faint not.","Galatians 6:9"],
-["For we walk by faith, not by sight.","2 Corinthians 5:7"],
-["The joy of the LORD is your strength.","Nehemiah 8:10"],
-["Be still, and know that I am God.","Psalm 46:10"],
-["And above all these things put on charity, which is the bond of perfectness.","Colossians 3:14"],
-["The LORD bless thee, and keep thee.","Numbers 6:24"],
-["My grace is sufficient for thee: for my strength is made perfect in weakness.","2 Corinthians 12:9"],
-["A merry heart doeth good like a medicine.","Proverbs 17:22"],
-["The LORD will give strength unto his people; the LORD will bless his people with peace.","Psalm 29:11"],
-["If God be for us, who can be against us?","Romans 8:31"],
-["Let your heart therefore be perfect with the LORD our God.","1 Kings 8:61"],
-["The LORD is my light and my salvation; whom shall I fear?","Psalm 27:1"],
-["Every good gift and every perfect gift is from above.","James 1:17"]
+["This is the day which the Lord hath made: let us be glad and rejoice therein.","Psalm 118:24"],
+["The Lord is my shepherd, I shall not want.","Psalm 23:1"],
+["I can do all things in him who strengtheneth me.","Philippians 4:13"],
+["Be not afraid, for I am with thee: turn not aside, for I am thy God.","Isaiah 41:10"],
+["Trust in the Lord with all thy heart, and lean not upon thy own prudence.","Proverbs 3:5"],
+["The Lord is good to them that hope in him, to the soul that seeketh him.","Lamentations 3:25"],
+["Cast thy care upon the Lord, and he shall sustain thee.","Psalm 54:23"],
+["The Lord is my light and my salvation, whom shall I fear?","Psalm 26:1"],
+["The Lord is nigh unto them that are of a contrite heart: and he will save the humble of spirit.","Psalm 33:19"],
+["Be humbled therefore under the mighty hand of God, that he may exalt you in the time of visitation.","1 Peter 5:6"],
+["And above all these things have charity, which is the bond of perfection.","Colossians 3:14"],
+["Let all your things be done in charity.","1 Corinthians 16:14"],
+["The Lord is faithful in all his words: and holy in all his works.","Psalm 144:13"],
+["The Lord will give strength to his people: the Lord will bless his people with peace.","Psalm 28:11"],
+["For with God all things are possible.","Matthew 19:26"],
+["The Lord is my helper: I will not fear what man can do to me.","Hebrews 13:6"],
+["Be glad in the Lord, and rejoice, ye just, and glory, all ye right of heart.","Psalm 31:11"],
+["The Lord is good, and giveth strength in the day of trouble: and knoweth them that hope in him.","Nahum 1:7"],
+["Let nothing be done through contention, neither by vainglory: but in humility, let each esteem others better than themselves.","Philippians 2:3"],
+["Rejoice in the Lord always: again, I say, rejoice.","Philippians 4:4"],
+["And the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus.","Philippians 4:7"],
+["The Lord is my strength and my praise, and he is become salvation to me.","Psalm 117:14"],
+["Commit thy way to the Lord, and trust in him, and he will do it.","Psalm 36:5"],
+["I have loved thee with an everlasting love, therefore have I drawn thee, taking pity on thee.","Jeremiah 31:3"],
+["Let us love, not in word, nor in tongue, but in deed and in truth.","1 John 3:18"],
+["The Lord bless thee, and keep thee.","Numbers 6:24"],
+["My grace is sufficient for thee: for power is made perfect in infirmity.","2 Corinthians 12:9"],
+["The joy of the Lord is our strength.","Nehemiah 8:10"],
+["Be still and see that I am God.","Psalm 45:11"],
+["Give thanks to the Lord, for he is good: for his mercy endureth for ever.","Psalm 105:1"],
+["Every best gift, and every perfect gift, is from above, coming down from the Father of lights.","James 1:17"]
 ];
 function showDailyVerse(){
  const now=new Date(),start=new Date(now.getFullYear(),0,0);
  const day=Math.floor((now-start)/86400000),v=dailyVerses[(day-1)%dailyVerses.length];
  $("dailyVerseText").textContent="“"+v[0]+"”";
- $("dailyVerseReference").textContent=v[1]+" · KJV";
+ $("dailyVerseReference").textContent=v[1]+" · Douay-Rheims Catholic Bible";
 }
 showDailyVerse();
 
