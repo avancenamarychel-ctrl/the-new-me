@@ -199,6 +199,15 @@ function greetingText(){
  const yWorkouts=workouts.filter(x=>x.date===ymd);
  if(yWorkouts.length) lines.push("You did "+yWorkouts.length+" workout"+(yWorkouts.length>1?"s":"")+" yesterday. Woohoo! Great job!");
  else lines.push("Today's little mission: move your body, drink some water, do your skincare, and write a happy thought in your journal.");
+ const now=new Date();now.setHours(0,0,0,0);
+ const monthActivities=records.filter(x=>x.kind==="activity"&&x.date).map(x=>({...x,eventDate:new Date(x.date+"T12:00:00")})).filter(x=>x.eventDate>=now&&x.eventDate.getMonth()===now.getMonth()&&x.eventDate.getFullYear()===now.getFullYear()).sort((a,b)=>a.eventDate-b.eventDate);
+ if(monthActivities.length){
+  lines.push("Here is your monthly activities update. You have "+monthActivities.length+" upcoming special occasion"+(monthActivities.length===1?"":"s")+" this month.");
+  monthActivities.slice(0,5).forEach(x=>{const dateLabel=x.eventDate.toLocaleDateString("en",{month:"long",day:"numeric"});lines.push(dateLabel+": "+x.title+", "+(x.type||"special occasion")+".");});
+  if(monthActivities.length>5)lines.push("And "+(monthActivities.length-5)+" more special dates saved in your Monthly Activities page.");
+ }else{
+  lines.push("I checked your Monthly Activities. You have no upcoming special dates saved for the rest of this month. Add birthdays, anniversaries and weddings so I can include them in your next update.");
+ }
  lines.push("Remember, you are growing stronger and brighter one day at a time. Let's make today lovely. Bye-bye for now!");
  return lines.join(" ");
 }
