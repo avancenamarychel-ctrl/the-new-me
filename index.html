@@ -165,9 +165,9 @@ function greetingText(){
  ];
  if(rows.length>=2){
   const change=Number(rows[1].weight)-Number(rows[0].weight);
-  if(change>0) lines.push("Your latest weigh-in is a little higher than before, and that's okay. Every day is a fresh chance to care for yourself.");
+  if(change>0) lines.push("Ahem, missy! Your weight went up this week. Chloera is giving you a little scolding! Let's check in honestly: have you been moving your body, eating balanced meals, drinking water and getting enough rest? No crash diets and no skipping meals. Let's get back to our healthy routine, okay? I believe in you!");
   else if(change<0) lines.push("Hooray! Your latest weigh-in is lower than your previous one. Celebrate your healthy effort, beautiful!");
-  else lines.push("Your latest weigh-in is steady. Little steps and consistency are worth celebrating!");
+  else lines.push("Girl, we're still at the same number this week! Chloera says: no giving up and no making excuses, sweetheart. Let's focus on your habits this week—regular movement, balanced meals, water and sleep. The scale can fluctuate, so be patient and keep showing up!");
  }else if(rows.length===1){
   lines.push("You have started your weight journey. I'm so proud of you for taking that first step!");
  }else{
