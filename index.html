@@ -200,7 +200,13 @@ function greetingText(){
  if(yWorkouts.length) lines.push("You did "+yWorkouts.length+" workout"+(yWorkouts.length>1?"s":"")+" yesterday. Woohoo! Great job!");
  else lines.push("Today's little mission: move your body, drink some water, do your skincare, and write a happy thought in your journal.");
  const now=new Date();now.setHours(0,0,0,0);
- const monthActivities=records.filter(x=>x.kind==="activity"&&x.date).map(x=>({...x,eventDate:new Date(x.date+"T12:00:00")})).filter(x=>x.eventDate>=now&&x.eventDate.getMonth()===now.getMonth()&&x.eventDate.getFullYear()===now.getFullYear()).sort((a,b)=>a.eventDate-b.eventDate);
+ const allUpcomingActivities=records.filter(x=>x.kind==="activity"&&x.date).map(x=>({...x,eventDate:new Date(x.date+"T12:00:00")})).filter(x=>!Number.isNaN(x.eventDate.getTime())&&x.eventDate>=now).sort((a,b)=>a.eventDate-b.eventDate);
+ const reminderActivities=allUpcomingActivities.filter(x=>{const days=Math.round((x.eventDate-now)/86400000);return days>=0&&days<=7;});
+ if(reminderActivities.length){
+  lines.push("Important reminders! I will remind you about these special days during the week leading up to each event.");
+  reminderActivities.forEach(x=>{const days=Math.round((x.eventDate-now)/86400000);const when=days===0?"today":days===1?"tomorrow":"in "+days+" days";lines.push(x.title+" is "+when+", on "+x.eventDate.toLocaleDateString("en",{month:"long",day:"numeric"})+". Please get ready for your "+(x.type||"special occasion")+".");});
+ }
+ const monthActivities=allUpcomingActivities.filter(x=>x.eventDate.getMonth()===now.getMonth()&&x.eventDate.getFullYear()===now.getFullYear());
  if(monthActivities.length){
   lines.push("Here is your monthly activities update. You have "+monthActivities.length+" upcoming special occasion"+(monthActivities.length===1?"":"s")+" this month.");
   monthActivities.slice(0,5).forEach(x=>{const dateLabel=x.eventDate.toLocaleDateString("en",{month:"long",day:"numeric"});lines.push(dateLabel+": "+x.title+", "+(x.type||"special occasion")+".");});
