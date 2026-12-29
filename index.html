@@ -165,9 +165,9 @@ function greetingText(){
  ];
  if(rows.length>=2){
   const change=Number(rows[1].weight)-Number(rows[0].weight);
-  if(change>0) lines.push("Ahem, missy! Your weight went up this week. Chloera is giving you a little scolding! Let's check in honestly: have you been moving your body, eating balanced meals, drinking water and getting enough rest? No crash diets and no skipping meals. Let's get back to our healthy routine, okay? I believe in you!");
-  else if(change<0) lines.push("Hooray! Your latest weigh-in is lower than your previous one. Celebrate your healthy effort, beautiful!");
-  else lines.push("Girl, we're still at the same number this week! Chloera says: no giving up and no making excuses, sweetheart. Let's focus on your habits this week—regular movement, balanced meals, water and sleep. The scale can fluctuate, so be patient and keep showing up!");
+  if(change>0) lines.push("Mary, this week's number is higher. Stop, look at your habits, and be honest with yourself. When are you going to make the changes you keep saying you want? Are you following your plan consistently, or only when you feel motivated? Motivation is not an excuse to disappear. Get back to your routine: planned movement, balanced meals, enough water and proper rest. No starving, no punishment workouts. One weigh-in can fluctuate, so focus on the pattern and take responsibility for the habits you can control. Start today.");
+  else if(change<0) lines.push("Your weight is moving down. Good. Keep doing the work. Do not get careless now. Consistency matters more than one good result.");
+  else lines.push("Mary, your weight has not changed this week. So tell me: when are you going to change your routine? How many more Mondays will you spend promising yourself that you will start tomorrow? Stop waiting for the perfect mood. Follow through on the plan you made. Schedule your workouts, eat balanced meals, drink water and get enough sleep. No excuses—but no crash diets either. The scale can stall, so review your habits and keep going. I want action, not another promise.");
  }else if(rows.length===1){
   lines.push("You have started your weight journey. I'm so proud of you for taking that first step!");
  }else{
