@@ -156,28 +156,36 @@ showDailyVerse();
 
 let voiceEnabled=false;
 function greetingText(){
- const h=new Date().getHours(),hello=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+ const h=new Date().getHours();
+ const hello=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
  const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));
  const workouts=records.filter(x=>x.kind==="workout");
- const parts=[hello+" beautiful Mary. Chloera Assistant is online. Welcome back to The New Me."];
+ const lines=[
+  hello+", Mary! Yay, you're here! Welcome back to your happy little space. Chloera is ready to cheer you on!"
+ ];
  if(rows.length>=2){
   const change=Number(rows[1].weight)-Number(rows[0].weight);
-  if(change>0) parts.push("Wonderful progress. Your latest weigh-in is down "+change.toFixed(1)+" kilos since your previous check-in. Be proud of your consistency.");
-  else if(change<0) parts.push("Your latest weigh-in is up "+Math.abs(change).toFixed(1)+" kilos since your previous check-in. No shame, Mary. One number does not define you. Let's keep caring for your body.");
-  else parts.push("Your latest weigh-in is steady. Consistency matters more than perfection.");
- }else if(rows.length===1){parts.push("Your latest saved weight is "+Number(rows[0].weight).toFixed(1)+" kilos. Keep building healthy habits, one day at a time.");}
- else parts.push("Let's begin by recording your first weigh-in when you're ready.");
+  if(change>0) lines.push("Your latest weigh-in is a little higher than before, and that's okay. Every day is a fresh chance to care for yourself.");
+  else if(change<0) lines.push("Hooray! Your latest weigh-in is lower than your previous one. Celebrate your healthy effort, beautiful!");
+  else lines.push("Your latest weigh-in is steady. Little steps and consistency are worth celebrating!");
+ }else if(rows.length===1){
+  lines.push("You have started your weight journey. I'm so proud of you for taking that first step!");
+ }else{
+  lines.push("When you're ready, let's add your first Sunday weigh-in. No rush, we can do it together!");
+ }
  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
  const ymd=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
  const yWorkouts=workouts.filter(x=>x.date===ymd);
- if(yWorkouts.length) parts.push("And congratulations on completing "+yWorkouts.length+" workout"+(yWorkouts.length>1?"s":"")+" yesterday. I noticed your effort.");
- else parts.push("Your mission today: move your body, drink your water, care for your skin, and make time for your journal.");
- parts.push("Shall we make today another beautiful step forward? You have got this, Mary.");
- return parts.join(" ");
+ if(yWorkouts.length) lines.push("You did "+yWorkouts.length+" workout"+(yWorkouts.length>1?"s":"")+" yesterday. Woohoo! Great job!");
+ else lines.push("Today's little mission: move your body, drink some water, do your skincare, and write a happy thought in your journal.");
+ lines.push("Remember, you are growing stronger and brighter one day at a time. Let's make today lovely. Bye-bye for now!");
+ return lines.join(" ");
 }
+function playWelcomeChime(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();[659.25,783.99,987.77].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,ctx.currentTime+i*0.12);gain.gain.exponentialRampToValueAtTime(0.075,ctx.currentTime+i*0.12+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+i*0.12+0.22);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*0.12);osc.stop(ctx.currentTime+i*0.12+0.24)});setTimeout(()=>ctx.close(),900)}catch(e){}}
 function speakGreeting(){
  if(!("speechSynthesis" in window)){ $("voiceStatus").textContent="Voice playback is not supported by this browser."; return; }
  try{
+  playWelcomeChime();
   const synth=window.speechSynthesis;
   synth.cancel();
   const utterance=new SpeechSynthesisUtterance(greetingText());
@@ -192,8 +200,8 @@ function speakGreeting(){
    ||english[0];
   if(preferred){utterance.voice=preferred;utterance.lang=preferred.lang;}
   else{utterance.lang="en-PH";}
-  utterance.rate=1.02; utterance.pitch=1.48; utterance.volume=1;
-  utterance.onstart=()=>{$("voiceStatus").textContent="Chloera is online — cheerful, sweet little-girl style.";};
+  utterance.rate=1.08; utterance.pitch=1.35; utterance.volume=1;
+  utterance.onstart=()=>{$("voiceStatus").textContent="Chloera is online — your cheerful little welcome buddy! ✨";};
   utterance.onerror=()=>{$("voiceStatus").textContent="Your browser blocked voice playback. Tap Replay greeting to hear your briefing.";};
   synth.speak(utterance);
  }catch(e){$("voiceStatus").textContent="Tap Replay greeting to hear your daily briefing."}
