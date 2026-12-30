@@ -153,7 +153,7 @@ footer{border-top:1px solid #eee3e3;margin-top:24px}
 
 </section>
 
-<div class="voice-card" id="voiceCard" aria-label="Chloera Assistant"><div class="voice-copy"><strong>Chloera Assistant</strong><p id="chloeraStatus">Ready when you are, Mary.</p></div><div class="voice-actions"><button class="btn" type="button" id="chloeraTalk">🎙 Talk to Chloera</button></div></div>
+<div class="voice-card" id="voiceCard" aria-label="Chloera Assistant"><div class="voice-copy"><strong>Chloera Assistant</strong><p id="chloeraStatus">Ready when you are, Mary.</p></div><div class="voice-actions"><input id="chloeraQuestion" type="text" aria-label="Ask Chloera" placeholder="Ask about your agenda…" style="max-width:230px;padding:10px;border:1px solid var(--line);border-radius:12px"><button class="btn" type="button" id="chloeraAsk">Ask Chloera</button><button class="btn" type="button" id="chloeraTalk">🎙 Talk</button></div></div>
 <div class="dashboard-grid"><div class="month-cover"><div class="cover-kicker">YOUR MONTH, YOUR MOMENT</div><div class="cover-title" id="coverMonth">December</div><div class="cover-sub">A season to bloom into yourself.</div><div class="cover-flower">✿</div></div>
 <div class="daily-edit card"><div class="daily-heading"><div><div class="eyebrow">YOUR DAILY EDIT</div><h2>Good morning, Mary.</h2></div><span class="pill">Today ✿</span></div><div class="quote-box"><small>✝ DAILY CATHOLIC BIBLE VERSE</small><p id="dailyVerseText">“This is the day which the LORD hath made; we will rejoice and be glad in it.”</p><small id="dailyVerseReference" style="display:block;margin-top:8px;text-align:right">Psalm 118:24 · Douay-Rheims</small></div>
 <div class="daily-tiles"><button class="daily-tile" data-go="journey"><small>WEIGHT JOURNEY</small><strong>Sunday check-in</strong><span>Keep your progress growing ↗</span></button><button class="daily-tile" data-go="skincare"><small>SELF-CARE</small><strong>Skincare routine</strong><span>Make a little time for you ↗</span></button><button class="daily-tile" data-go="calendar"><small>WEEKLY GOAL</small><strong>One step at a time</strong><span>See your weight calendar ↗</span></button><button class="daily-tile" data-go="history"><small>YOUR PROGRESS</small><strong>Every effort counts</strong><span>Review your history ↗</span></button></div>
@@ -287,26 +287,21 @@ function speakText(text){
  try{const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(text);const voices=synth.getVoices();const en=voices.filter(v=>/^en/i.test(v.lang));const female=/female|samantha|ava|jenny|aria|zira|karen|moira|tessa|serena|susan|victoria|kate|allison|siri/i;const v=en.find(x=>female.test(x.name))||en.find(x=>/^en-US/i.test(x.lang))||en[0];if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-PH";u.rate=1;u.pitch=1.12;u.volume=1;synth.speak(u);}catch(e){}
 }
 function speakGreeting(){speakText(greetingText());}
-
- if(!("speechSynthesis" in window))return;
- try{
-  playWelcomeChime();
-  const synth=window.speechSynthesis;
-  synth.cancel();
-  const utterance=new SpeechSynthesisUtterance(greetingText());
-  const voices=synth.getVoices();
-  const filipino=voices.filter(v=>/^en-PH/i.test(v.lang));
-  const english=voices.filter(v=>/^en/i.test(v.lang));
-  const femalePattern=/female|samantha|ava|jenny|aria|zira|karen|moira|tessa|serena|susan|victoria|kate|allison|siri/i;
-  const preferred=filipino.find(v=>femalePattern.test(v.name))||filipino[0]||english.find(v=>/samantha/i.test(v.name)&&/^en-AU/i.test(v.lang))||english.find(v=>femalePattern.test(v.name))||english.find(v=>/^en-US/i.test(v.lang))||english[0];
-  if(preferred){utterance.voice=preferred;utterance.lang=preferred.lang;}else{utterance.lang="en-PH";}
-  utterance.rate=1.02;utterance.pitch=1.22;utterance.volume=1;
-  utterance.onstart=()=>{chloeraWaitingForTap=false;};
-  utterance.onerror=()=>{chloeraWaitingForTap=voiceEnabled;};
-  synth.speak(utterance);
- }catch(e){}
-}
 let chloeraWaitingForTap=false;
+let chloeraGreetingStarted=false;
+function startDailyBriefing(){
+ if(!voiceEnabled||chloeraGreetingStarted)return;
+ chloeraWaitingForTap=true;
+ setTimeout(()=>{if(chloeraWaitingForTap){chloeraGreetingStarted=true;speakGreeting();}},1200);
+}
+function chloeraUserInteraction(){
+ if(!voiceEnabled||!chloeraWaitingForTap||chloeraGreetingStarted)return;
+ chloeraWaitingForTap=false;chloeraGreetingStarted=true;speakGreeting();
+}
+document.addEventListener("pointerup",chloeraUserInteraction,{capture:true});
+voiceEnabled=true;
+
+
 let chloeraGreetingStarted=false;
 function startDailyBriefing(){
  if(!voiceEnabled||chloeraGreetingStarted)return;
@@ -329,7 +324,14 @@ document.addEventListener("touchend",chloeraUserInteraction,{capture:true,passiv
 document.addEventListener("click",chloeraUserInteraction,{capture:true});
 // Wait for saved calendar entries before speaking, so Chloera can include event reminders.
 voiceEnabled=true;
-
+function askChloera(){
+ const q=$("chloeraQuestion").value.trim();
+ if(!q){$("chloeraStatus").textContent="Type a question first, Mary.";return;}
+ const answer=chloeraAnswer(q);$("chloeraStatus").textContent=answer;speakText(answer);
+}
+$("chloeraAsk").onclick=askChloera;
+$("chloeraQuestion").addEventListener("keydown",e=>{if(e.key==="Enter")askChloera();});
+$("chloeraTalk").onclick=startChloeraListening;
 
 $("weightDate").value=today();
 $("signIn").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("authStatus").textContent=e.message}};
