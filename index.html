@@ -153,7 +153,7 @@ footer{border-top:1px solid #eee3e3;margin-top:24px}
 
 </section>
 
-<div id="voiceCard" aria-label="Chloera Assistant" style="display:none"></div>
+<div class="voice-card" id="voiceCard" aria-label="Chloera Assistant"><div class="voice-copy"><strong>Chloera Assistant</strong><p id="chloeraStatus">Ready when you are, Mary.</p></div><div class="voice-actions"><button class="btn" type="button" id="chloeraTalk">🎙 Talk to Chloera</button></div></div>
 <div class="dashboard-grid"><div class="month-cover"><div class="cover-kicker">YOUR MONTH, YOUR MOMENT</div><div class="cover-title" id="coverMonth">December</div><div class="cover-sub">A season to bloom into yourself.</div><div class="cover-flower">✿</div></div>
 <div class="daily-edit card"><div class="daily-heading"><div><div class="eyebrow">YOUR DAILY EDIT</div><h2>Good morning, Mary.</h2></div><span class="pill">Today ✿</span></div><div class="quote-box"><small>✝ DAILY CATHOLIC BIBLE VERSE</small><p id="dailyVerseText">“This is the day which the LORD hath made; we will rejoice and be glad in it.”</p><small id="dailyVerseReference" style="display:block;margin-top:8px;text-align:right">Psalm 118:24 · Douay-Rheims</small></div>
 <div class="daily-tiles"><button class="daily-tile" data-go="journey"><small>WEIGHT JOURNEY</small><strong>Sunday check-in</strong><span>Keep your progress growing ↗</span></button><button class="daily-tile" data-go="skincare"><small>SELF-CARE</small><strong>Skincare routine</strong><span>Make a little time for you ↗</span></button><button class="daily-tile" data-go="calendar"><small>WEEKLY GOAL</small><strong>One step at a time</strong><span>See your weight calendar ↗</span></button><button class="daily-tile" data-go="history"><small>YOUR PROGRESS</small><strong>Every effort counts</strong><span>Review your history ↗</span></button></div>
@@ -248,45 +248,46 @@ let voiceEnabled=true;
 function greetingText(){
  const h=Number(new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"numeric",hourCycle:"h23"}).format(new Date()));
  const hello=h>=5&&h<12?"Good morning":h>=12&&h<18?"Good afternoon":"Good evening";
- const todayLabel=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
- const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));
- const workouts=records.filter(x=>x.kind==="workout");
- const now=new Date(todayLabel+"T12:00:00+08:00");
- const allUpcomingActivities=records.filter(x=>x.kind==="activity"&&x.date).map(x=>({...x,eventDate:new Date(x.date+"T12:00:00+08:00")})).filter(x=>!Number.isNaN(x.eventDate.getTime())&&x.eventDate>=now).sort((a,b)=>a.eventDate-b.eventDate);
- const reminderActivities=allUpcomingActivities.filter(x=>{const days=Math.round((x.eventDate-now)/86400000);return days>=0&&days<=7;});
- const lines=[hello+", Mary. Chloera online. Your personal daily briefing is ready."];
- if(reminderActivities.length){
-  lines.push("First, your calendar briefing. Please note these upcoming commitments.");
-  reminderActivities.forEach(x=>{const days=Math.round((x.eventDate-now)/86400000);const when=days===0?"today":days===1?"tomorrow":"in "+days+" days";lines.push("Reminder: "+x.title+" is scheduled for "+when+", "+x.eventDate.toLocaleDateString("en-PH",{timeZone:"Asia/Manila",month:"long",day:"numeric"})+". Occasion: "+(x.type||"special occasion")+". Please review your preparations.");});
- }else{
-  lines.push("I have checked your calendar. There are no saved special occasions within the next seven days.");
- }
- const monthActivities=allUpcomingActivities.filter(x=>x.eventDate.getMonth()===now.getMonth()&&x.eventDate.getFullYear()===now.getFullYear());
- if(monthActivities.length){
-  lines.push("Your monthly schedule contains "+monthActivities.length+" upcoming occasion"+(monthActivities.length===1?"":"s")+".");
-  monthActivities.slice(0,5).forEach(x=>lines.push(x.eventDate.toLocaleDateString("en-PH",{timeZone:"Asia/Manila",month:"long",day:"numeric"})+": "+x.title+"."));
-  if(monthActivities.length>5)lines.push("There are "+(monthActivities.length-5)+" additional occasions in your calendar.");
- }
- if(rows.length>=2){
-  const change=Number(rows[0].weight)-Number(rows[1].weight);
-  if(change<0)lines.push("Your latest recorded weight is lower than the previous entry. Good progress. Maintain your routine and focus on consistency.");
-  else if(change>0)lines.push("Your latest recorded weight is higher than the previous entry. Review your recent habits calmly and identify what you can improve. Stay consistent with balanced meals, regular movement, hydration and rest. Do not skip meals or punish yourself with excessive exercise. One measurement does not define your progress.");
-  else lines.push("Your latest recorded weight is unchanged. Review your routine and look for one practical improvement this week. Be consistent, patient and realistic. Avoid crash diets.");
- }else if(rows.length===1){
-  lines.push("Your first weigh-in is recorded. Continue tracking consistently so you can understand your progress over time.");
- }else{
-  lines.push("No weigh-in has been recorded yet. Your weekly check-in is available whenever you are ready.");
- }
- const yesterday=new Date(now);yesterday.setDate(yesterday.getDate()-1);
- const ymd=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(yesterday);
- const yWorkouts=workouts.filter(x=>x.date===ymd);
- if(yWorkouts.length)lines.push("You recorded "+yWorkouts.length+" workout"+(yWorkouts.length===1?"":"s")+" yesterday. Well done.");
- else lines.push("Your priorities today: follow your planned movement, eat balanced meals, stay hydrated and complete your skincare routine.");
- lines.push("That concludes your briefing, Mary. Chloera is standing by. Have a productive day.");
- return lines.join(" ");
+ return hello+", Mary. How can I help you today?";
 }
+function chloeraAnswer(question){
+ const q=question.toLowerCase();
+ const todayLabel=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ const today=new Date(todayLabel+"T12:00:00+08:00");
+ const events=records.filter(x=>x.kind==="activity"&&x.date).map(x=>({...x,eventDate:new Date(x.date+"T12:00:00+08:00")})).filter(x=>!Number.isNaN(x.eventDate.getTime())&&x.eventDate>=today).sort((a,b)=>a.eventDate-b.eventDate);
+ const dayCount=x=>Math.round((x.eventDate-today)/86400000);
+ const dateText=x=>x.eventDate.toLocaleDateString("en-PH",{timeZone:"Asia/Manila",weekday:"long",month:"long",day:"numeric"});
+ if(/agenda|today|schedule/.test(q)){
+  const todays=events.filter(x=>dayCount(x)===0);
+  const tom=events.filter(x=>dayCount(x)===1);
+  if(!todays.length&&!tom.length)return "Mary, you have no special occasions saved for today or tomorrow. You can check your calendar for other upcoming dates.";
+  return "Mary, "+(todays.length?"today you have: "+todays.map(x=>x.title).join(", ")+". ":"You have no special occasions saved for today. ")+(tom.length?"Tomorrow: "+tom.map(x=>x.title).join(", ")+".":"There are no events saved for tomorrow.");
+ }
+ if(/upcoming|events|calendar|occasion|birthday|anniversary|wedding/.test(q)){
+  if(!events.length)return "Mary, you have no upcoming events saved in your calendar.";
+  return "Mary, your next upcoming events are: "+events.slice(0,6).map(x=>x.title+" on "+dateText(x)).join("; ")+".";
+ }
+ if(/help|what can you do/.test(q))return "You can ask me: what's my agenda today, do I have upcoming events, or what's happening tomorrow.";
+ return "I'm here, Mary. You can ask me about today's agenda or your upcoming calendar events.";
+}
+function startChloeraListening(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("chloeraStatus").textContent="Voice recognition is not supported in this browser. Try Safari's supported dictation or type your question.";return;}
+ const recognition=new SR(); recognition.lang="en-PH"; recognition.interimResults=false; recognition.maxAlternatives=1;
+ $("chloeraStatus").textContent="Listening, Mary. Ask about your agenda or upcoming events.";
+ recognition.onresult=e=>{const question=e.results[0][0].transcript; $("chloeraStatus").textContent="You asked: "+question; speakText(chloeraAnswer(question));};
+ recognition.onerror=e=>{$("chloeraStatus").textContent="I couldn't hear that clearly. Please tap and try again.";};
+ recognition.onend=()=>{$("chloeraTalk").disabled=false;};
+ $("chloeraTalk").disabled=true; recognition.start();
+}
+
 function playWelcomeChime(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();[659.25,783.99,987.77].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,ctx.currentTime+i*0.12);gain.gain.exponentialRampToValueAtTime(0.075,ctx.currentTime+i*0.12+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+i*0.12+0.22);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*0.12);osc.stop(ctx.currentTime+i*0.12+0.24)});setTimeout(()=>ctx.close(),900)}catch(e){}}
-function speakGreeting(){
+function speakText(text){
+ if(!("speechSynthesis" in window))return;
+ try{const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(text);const voices=synth.getVoices();const en=voices.filter(v=>/^en/i.test(v.lang));const female=/female|samantha|ava|jenny|aria|zira|karen|moira|tessa|serena|susan|victoria|kate|allison|siri/i;const v=en.find(x=>female.test(x.name))||en.find(x=>/^en-US/i.test(x.lang))||en[0];if(v){u.voice=v;u.lang=v.lang;}else u.lang="en-PH";u.rate=1;u.pitch=1.12;u.volume=1;synth.speak(u);}catch(e){}
+}
+function speakGreeting(){speakText(greetingText());}
+
  if(!("speechSynthesis" in window))return;
  try{
   playWelcomeChime();
