@@ -153,7 +153,7 @@ footer{border-top:1px solid #eee3e3;margin-top:24px}
 
 </section>
 
-<div class="voice-card" id="voiceCard" aria-label="Chloera Assistant"><div class="voice-copy"><strong>Chloera Assistant</strong><p id="chloeraStatus">Ready when you are, Mary.</p></div><div class="voice-actions"><button class="btn" type="button" id="chloeraTalk">🎙 Talk to Chloera</button></div></div>
+<div class="voice-card" id="voiceCard" aria-label="Chloera Assistant"><div class="voice-copy"><strong>Chloera Assistant</strong><p id="chloeraStatus">Hello! Ask me about your agenda or upcoming events.</p></div><div class="voice-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="chloeraQuestion" type="text" placeholder="Write your question to Chloera..." aria-label="Your question for Chloera" style="min-width:220px;max-width:100%;padding:12px 14px;border:1px solid #d8cce8;border-radius:12px;background:#fff;color:#44364f"><button class="btn" type="button" id="chloeraAsk">Ask Chloera</button></div></div>
 <div class="dashboard-grid"><div class="month-cover"><div class="cover-kicker">YOUR MONTH, YOUR MOMENT</div><div class="cover-title" id="coverMonth">December</div><div class="cover-sub">A season to bloom into yourself.</div><div class="cover-flower">✿</div></div>
 <div class="daily-edit card"><div class="daily-heading"><div><div class="eyebrow">YOUR DAILY EDIT</div><h2>Good morning, Mary.</h2></div><span class="pill">Today ✿</span></div><div class="quote-box"><small>✝ DAILY CATHOLIC BIBLE VERSE</small><p id="dailyVerseText">“This is the day which the LORD hath made; we will rejoice and be glad in it.”</p><small id="dailyVerseReference" style="display:block;margin-top:8px;text-align:right">Psalm 118:24 · Douay-Rheims</small></div>
 <div class="daily-tiles"><button class="daily-tile" data-go="journey"><small>WEIGHT JOURNEY</small><strong>Sunday check-in</strong><span>Keep your progress growing ↗</span></button><button class="daily-tile" data-go="skincare"><small>SELF-CARE</small><strong>Skincare routine</strong><span>Make a little time for you ↗</span></button><button class="daily-tile" data-go="calendar"><small>WEEKLY GOAL</small><strong>One step at a time</strong><span>See your weight calendar ↗</span></button><button class="daily-tile" data-go="history"><small>YOUR PROGRESS</small><strong>Every effort counts</strong><span>Review your history ↗</span></button></div>
@@ -282,6 +282,15 @@ function startChloeraListening(){
   $("chloeraTalk").disabled=true; recognition.start();
  }catch(e){$("chloeraTalk").disabled=false;$("chloeraStatus").textContent="The microphone could not start. Check Safari's microphone permission and try again.";}
 }
+function askChloera(){
+ const field=$("chloeraQuestion");
+ const question=(field.value||"").trim();
+ if(!question){$("chloeraStatus").textContent="Type your question first, and I'll help you.";field.focus();return;}
+ const answer=chloeraAnswer(question);
+ $("chloeraStatus").textContent=answer;
+ speakText(answer);
+ field.value="";
+}
 window.chloeraAnswer=chloeraAnswer;
 window.chloeraStartListening=startChloeraListening;
 
@@ -306,7 +315,8 @@ document.addEventListener("pointerup",chloeraUserInteraction,{capture:true});
 voiceEnabled=true;
 
 
-if($("chloeraTalk")) $("chloeraTalk").onclick=startChloeraListening;
+if($("chloeraAsk")) $("chloeraAsk").onclick=askChloera;
+if($("chloeraQuestion")) $("chloeraQuestion").addEventListener("keydown",e=>{if(e.key==="Enter")askChloera();});
 
 $("weightDate").value=today();
 $("signIn").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){$("authStatus").textContent=e.message}};
@@ -365,20 +375,5 @@ const plans=extraRows("financePlan");$("budgetPlanList").innerHTML=plans.length?
 }
 
 renderCalendar();
-</script><script>
-/* Keep one voice handler; never overwrite the main calendar-aware listener. */
-window.addEventListener("load", function () {
-  const status = document.getElementById("chloeraStatus");
-  const talk = document.getElementById("chloeraTalk");
-  if (!status || !talk) return;
-  if (typeof window.chloeraStartListening === "function") {
-    talk.onclick = window.chloeraStartListening;
-    status.textContent = "Chloera is ready. Tap Talk and ask about your calendar.";
-  } else {
-    talk.onclick = function () {
-      status.textContent = "Chloera could not start. Please refresh the page and try again.";
-    };
-  }
-});
 </script>
 </body></html>
