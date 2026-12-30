@@ -272,14 +272,18 @@ function chloeraAnswer(question){
 }
 function startChloeraListening(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$("chloeraStatus").textContent="Voice recognition is not supported in this browser. Try Safari's supported dictation or type your question.";return;}
- const recognition=new SR(); recognition.lang="en-PH"; recognition.interimResults=false; recognition.maxAlternatives=1;
- $("chloeraStatus").textContent="Listening, Mary. Ask about your agenda or upcoming events.";
- recognition.onresult=e=>{const question=e.results[0][0].transcript; $("chloeraStatus").textContent="You asked: "+question; speakText(chloeraAnswer(question));};
- recognition.onerror=e=>{$("chloeraStatus").textContent="I couldn't hear that clearly. Please tap and try again.";};
- recognition.onend=()=>{$("chloeraTalk").disabled=false;};
- $("chloeraTalk").disabled=true; recognition.start();
+ if(!SR){$("chloeraStatus").textContent="This version of Safari does not provide voice recognition. Please open this page in Chrome on a supported device, or use iPhone keyboard dictation in a text field.";return;}
+ try{
+  const recognition=new SR(); recognition.lang="en-US"; recognition.interimResults=false; recognition.maxAlternatives=1;
+  $("chloeraStatus").textContent="Listening now. Speak clearly, then pause.";
+  recognition.onresult=e=>{const question=e.results[0][0].transcript; $("chloeraStatus").textContent="I heard: "+question; speakText(chloeraAnswer(question));};
+  recognition.onerror=e=>{$("chloeraStatus").textContent=e.error==="not-allowed"?"Microphone permission is blocked. Allow microphone access for this website in Safari settings.":e.error==="no-speech"?"I didn't hear any speech. Tap Talk and try again.":"I couldn't hear that. Please tap Talk and try again.";};
+  recognition.onend=()=>{$("chloeraTalk").disabled=false;};
+  $("chloeraTalk").disabled=true; recognition.start();
+ }catch(e){$("chloeraTalk").disabled=false;$("chloeraStatus").textContent="The microphone could not start. Check Safari's microphone permission and try again.";}
 }
+window.chloeraAnswer=chloeraAnswer;
+window.chloeraStartListening=startChloeraListening;
 
 function playWelcomeChime(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();[659.25,783.99,987.77].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,ctx.currentTime+i*0.12);gain.gain.exponentialRampToValueAtTime(0.075,ctx.currentTime+i*0.12+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+i*0.12+0.22);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*0.12);osc.stop(ctx.currentTime+i*0.12+0.24)});setTimeout(()=>ctx.close(),900)}catch(e){}}
 function speakText(text){
@@ -362,56 +366,19 @@ const plans=extraRows("financePlan");$("budgetPlanList").innerHTML=plans.length?
 
 renderCalendar();
 </script><script>
-/* Independent Chloera controls: these work even if Firebase's module fails to load. */
+/* Keep one voice handler; never overwrite the main calendar-aware listener. */
 window.addEventListener("load", function () {
   const status = document.getElementById("chloeraStatus");
   const talk = document.getElementById("chloeraTalk");
   if (!status || !talk) return;
-
-  function reply(question) {
-    const q = String(question || "").toLowerCase();
-    let answer;
-    if (/agenda|today|schedule|tomorrow/.test(q)) {
-      answer = "I can help with your agenda, Mary. Your saved calendar is part of your account. Please make sure you are signed in and your calendar has finished loading, then ask me again.";
-      if (typeof window.chloeraAnswer === "function") {
-        try { answer = window.chloeraAnswer(question); } catch (e) {}
-      }
-    } else if (/upcoming|events|calendar|birthday|anniversary|wedding/.test(q)) {
-      answer = "Let's check your upcoming occasions, Mary. Please make sure you are signed in so I can access your saved calendar.";
-      if (typeof window.chloeraAnswer === "function") {
-        try { answer = window.chloeraAnswer(question); } catch (e) {}
-      }
-    } else {
-      answer = "Hello Mary. I'm here. You can ask me: What's my agenda today? or Do I have upcoming events?";
-    }
-    status.textContent = answer;
-    if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
-      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(answer); u.lang = "en-US"; window.speechSynthesis.speak(u); } catch (e) {}
-    }
+  if (typeof window.chloeraStartListening === "function") {
+    talk.onclick = window.chloeraStartListening;
+    status.textContent = "Chloera is ready. Tap Talk and ask about your calendar.";
+  } else {
+    talk.onclick = function () {
+      status.textContent = "Chloera could not start. Please refresh the page and try again.";
+    };
   }
-
-  talk.onclick = function () {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      status.textContent = "Voice listening isn't supported in this Safari browser. Please type your question in the box and tap Ask Chloera, or use the microphone on your iPhone keyboard to dictate.";
-      return;
-    }
-    try {
-      const recognition = new SR();
-      recognition.lang = "en-US";
-      recognition.interimResults = false;
-      status.textContent = "I'm listening, Mary. Ask me about your agenda.";
-      talk.disabled = true;
-      recognition.onresult = function (e) { reply(e.results[0][0].transcript); };
-      recognition.onerror = function () { status.textContent = "I couldn't hear you. Please try again or type your question."; };
-      recognition.onend = function () { talk.disabled = false; };
-      recognition.start();
-    } catch (e) {
-      talk.disabled = false;
-      status.textContent = "I couldn't start the microphone. Please allow microphone access or type your question.";
-    }
-  };
-  status.textContent = "Chloera is ready. Tap Talk and speak to me.";
 });
 </script>
 </body></html>
