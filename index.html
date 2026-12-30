@@ -302,28 +302,6 @@ document.addEventListener("pointerup",chloeraUserInteraction,{capture:true});
 voiceEnabled=true;
 
 
-let chloeraGreetingStarted=false;
-function startDailyBriefing(){
- if(!voiceEnabled||chloeraGreetingStarted)return;
- chloeraWaitingForTap=true;
- setTimeout(()=>{
-  if(chloeraWaitingForTap){
-   chloeraGreetingStarted=true;
-   speakGreeting();
-  }
- },1200);
-}
-function chloeraUserInteraction(){
- if(!voiceEnabled||!chloeraWaitingForTap||chloeraGreetingStarted)return;
- chloeraWaitingForTap=false;
- chloeraGreetingStarted=true;
- speakGreeting();
-}
-document.addEventListener("pointerup",chloeraUserInteraction,{capture:true});
-document.addEventListener("touchend",chloeraUserInteraction,{capture:true,passive:true});
-document.addEventListener("click",chloeraUserInteraction,{capture:true});
-// Wait for saved calendar entries before speaking, so Chloera can include event reminders.
-voiceEnabled=true;
 function askChloera(){
  const q=$("chloeraQuestion").value.trim();
  if(!q){$("chloeraStatus").textContent="Type a question first, Mary.";return;}
