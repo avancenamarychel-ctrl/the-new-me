@@ -248,42 +248,41 @@ let voiceEnabled=true;
 function greetingText(){
  const h=Number(new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"numeric",hourCycle:"h23"}).format(new Date()));
  const hello=h>=5&&h<12?"Good morning":h>=12&&h<18?"Good afternoon":"Good evening";
+ const todayLabel=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
  const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));
  const workouts=records.filter(x=>x.kind==="workout");
- const lines=[
-  hello+", Mary! Yay, you're here! Welcome back to your happy little space. Chloera is ready to cheer you on!"
- ];
- if(rows.length>=2){
-  const change=Number(rows[1].weight)-Number(rows[0].weight);
-  if(change>0) lines.push("Mary, this week's number is higher. Stop, look at your habits, and be honest with yourself. When are you going to make the changes you keep saying you want? Are you following your plan consistently, or only when you feel motivated? Motivation is not an excuse to disappear. Get back to your routine: planned movement, balanced meals, enough water and proper rest. No starving, no punishment workouts. One weigh-in can fluctuate, so focus on the pattern and take responsibility for the habits you can control. Start today.");
-  else if(change<0) lines.push("Your weight is moving down. Good. Keep doing the work. Do not get careless now. Consistency matters more than one good result.");
-  else lines.push("Mary, your weight has not changed this week. So tell me: when are you going to change your routine? How many more Mondays will you spend promising yourself that you will start tomorrow? Stop waiting for the perfect mood. Follow through on the plan you made. Schedule your workouts, eat balanced meals, drink water and get enough sleep. No excuses—but no crash diets either. The scale can stall, so review your habits and keep going. I want action, not another promise.");
- }else if(rows.length===1){
-  lines.push("You have started your weight journey. I'm so proud of you for taking that first step!");
- }else{
-  lines.push("When you're ready, let's add your first Sunday weigh-in. No rush, we can do it together!");
- }
- const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
- const ymd=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
- const yWorkouts=workouts.filter(x=>x.date===ymd);
- if(yWorkouts.length) lines.push("You did "+yWorkouts.length+" workout"+(yWorkouts.length>1?"s":"")+" yesterday. Woohoo! Great job!");
- else lines.push("Today's little mission: move your body, drink some water, do your skincare, and write a happy thought in your journal.");
- const now=new Date();now.setHours(0,0,0,0);
- const allUpcomingActivities=records.filter(x=>x.kind==="activity"&&x.date).map(x=>({...x,eventDate:new Date(x.date+"T12:00:00")})).filter(x=>!Number.isNaN(x.eventDate.getTime())&&x.eventDate>=now).sort((a,b)=>a.eventDate-b.eventDate);
+ const now=new Date(todayLabel+"T12:00:00+08:00");
+ const allUpcomingActivities=records.filter(x=>x.kind==="activity"&&x.date).map(x=>({...x,eventDate:new Date(x.date+"T12:00:00+08:00")})).filter(x=>!Number.isNaN(x.eventDate.getTime())&&x.eventDate>=now).sort((a,b)=>a.eventDate-b.eventDate);
  const reminderActivities=allUpcomingActivities.filter(x=>{const days=Math.round((x.eventDate-now)/86400000);return days>=0&&days<=7;});
+ const lines=[hello+", Mary. Chloera online. Your personal daily briefing is ready."];
  if(reminderActivities.length){
-  lines.push("Important reminders! I will remind you about these special days during the week leading up to each event.");
-  reminderActivities.forEach(x=>{const days=Math.round((x.eventDate-now)/86400000);const when=days===0?"today":days===1?"tomorrow":"in "+days+" days";lines.push(x.title+" is "+when+", on "+x.eventDate.toLocaleDateString("en",{month:"long",day:"numeric"})+". Please get ready for your "+(x.type||"special occasion")+".");});
+  lines.push("First, your calendar briefing. Please note these upcoming commitments.");
+  reminderActivities.forEach(x=>{const days=Math.round((x.eventDate-now)/86400000);const when=days===0?"today":days===1?"tomorrow":"in "+days+" days";lines.push("Reminder: "+x.title+" is scheduled for "+when+", "+x.eventDate.toLocaleDateString("en-PH",{timeZone:"Asia/Manila",month:"long",day:"numeric"})+". Occasion: "+(x.type||"special occasion")+". Please review your preparations.");});
+ }else{
+  lines.push("I have checked your calendar. There are no saved special occasions within the next seven days.");
  }
  const monthActivities=allUpcomingActivities.filter(x=>x.eventDate.getMonth()===now.getMonth()&&x.eventDate.getFullYear()===now.getFullYear());
  if(monthActivities.length){
-  lines.push("Here is your monthly activities update. You have "+monthActivities.length+" upcoming special occasion"+(monthActivities.length===1?"":"s")+" this month.");
-  monthActivities.slice(0,5).forEach(x=>{const dateLabel=x.eventDate.toLocaleDateString("en",{month:"long",day:"numeric"});lines.push(dateLabel+": "+x.title+", "+(x.type||"special occasion")+".");});
-  if(monthActivities.length>5)lines.push("And "+(monthActivities.length-5)+" more special dates saved in your Monthly Activities page.");
- }else{
-  lines.push("I checked your Monthly Activities. You have no upcoming special dates saved for the rest of this month. Add birthdays, anniversaries and weddings so I can include them in your next update.");
+  lines.push("Your monthly schedule contains "+monthActivities.length+" upcoming occasion"+(monthActivities.length===1?"":"s")+".");
+  monthActivities.slice(0,5).forEach(x=>lines.push(x.eventDate.toLocaleDateString("en-PH",{timeZone:"Asia/Manila",month:"long",day:"numeric"})+": "+x.title+"."));
+  if(monthActivities.length>5)lines.push("There are "+(monthActivities.length-5)+" additional occasions in your calendar.");
  }
- lines.push("Remember, you are growing stronger and brighter one day at a time. Let's make today lovely. Bye-bye for now!");
+ if(rows.length>=2){
+  const change=Number(rows[0].weight)-Number(rows[1].weight);
+  if(change<0)lines.push("Your latest recorded weight is lower than the previous entry. Good progress. Maintain your routine and focus on consistency.");
+  else if(change>0)lines.push("Your latest recorded weight is higher than the previous entry. Review your recent habits calmly and identify what you can improve. Stay consistent with balanced meals, regular movement, hydration and rest. Do not skip meals or punish yourself with excessive exercise. One measurement does not define your progress.");
+  else lines.push("Your latest recorded weight is unchanged. Review your routine and look for one practical improvement this week. Be consistent, patient and realistic. Avoid crash diets.");
+ }else if(rows.length===1){
+  lines.push("Your first weigh-in is recorded. Continue tracking consistently so you can understand your progress over time.");
+ }else{
+  lines.push("No weigh-in has been recorded yet. Your weekly check-in is available whenever you are ready.");
+ }
+ const yesterday=new Date(now);yesterday.setDate(yesterday.getDate()-1);
+ const ymd=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(yesterday);
+ const yWorkouts=workouts.filter(x=>x.date===ymd);
+ if(yWorkouts.length)lines.push("You recorded "+yWorkouts.length+" workout"+(yWorkouts.length===1?"":"s")+" yesterday. Well done.");
+ else lines.push("Your priorities today: follow your planned movement, eat balanced meals, stay hydrated and complete your skincare routine.");
+ lines.push("That concludes your briefing, Mary. Chloera is standing by. Have a productive day.");
  return lines.join(" ");
 }
 function playWelcomeChime(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx();[659.25,783.99,987.77].forEach((freq,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(0.0001,ctx.currentTime+i*0.12);gain.gain.exponentialRampToValueAtTime(0.075,ctx.currentTime+i*0.12+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+i*0.12+0.22);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*0.12);osc.stop(ctx.currentTime+i*0.12+0.24)});setTimeout(()=>ctx.close(),900)}catch(e){}}
