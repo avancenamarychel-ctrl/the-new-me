@@ -368,4 +368,67 @@ const plans=extraRows("financePlan");$("budgetPlanList").innerHTML=plans.length?
 }
 
 renderCalendar();
-</script></body></html>
+</script><script>
+/* Independent Chloera controls: these work even if Firebase's module fails to load. */
+window.addEventListener("load", function () {
+  const status = document.getElementById("chloeraStatus");
+  const talk = document.getElementById("chloeraTalk");
+  const ask = document.getElementById("chloeraAsk");
+  const input = document.getElementById("chloeraQuestion");
+  if (!status || !talk || !ask || !input) return;
+
+  function reply(question) {
+    const q = String(question || "").toLowerCase();
+    let answer;
+    if (/agenda|today|schedule|tomorrow/.test(q)) {
+      answer = "I can help with your agenda, Mary. Your saved calendar is part of your account. Please make sure you are signed in and your calendar has finished loading, then ask me again.";
+      if (typeof window.chloeraAnswer === "function") {
+        try { answer = window.chloeraAnswer(question); } catch (e) {}
+      }
+    } else if (/upcoming|events|calendar|birthday|anniversary|wedding/.test(q)) {
+      answer = "Let's check your upcoming occasions, Mary. Please make sure you are signed in so I can access your saved calendar.";
+      if (typeof window.chloeraAnswer === "function") {
+        try { answer = window.chloeraAnswer(question); } catch (e) {}
+      }
+    } else {
+      answer = "Hello Mary. I'm here. You can ask me: What's my agenda today? or Do I have upcoming events?";
+    }
+    status.textContent = answer;
+    if ("speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined") {
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(answer); u.lang = "en-US"; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+  }
+
+  ask.onclick = function () {
+    const q = input.value.trim();
+    if (!q) { status.textContent = "Please type a question first, Mary."; input.focus(); return; }
+    reply(q);
+  };
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); ask.click(); }
+  });
+  talk.onclick = function () {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      status.textContent = "Voice listening isn't supported in this Safari browser. Please type your question in the box and tap Ask Chloera, or use the microphone on your iPhone keyboard to dictate.";
+      return;
+    }
+    try {
+      const recognition = new SR();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      status.textContent = "I'm listening, Mary. Ask me about your agenda.";
+      talk.disabled = true;
+      recognition.onresult = function (e) { reply(e.results[0][0].transcript); };
+      recognition.onerror = function () { status.textContent = "I couldn't hear you. Please try again or type your question."; };
+      recognition.onend = function () { talk.disabled = false; };
+      recognition.start();
+    } catch (e) {
+      talk.disabled = false;
+      status.textContent = "I couldn't start the microphone. Please allow microphone access or type your question.";
+    }
+  };
+  status.textContent = "Chloera is ready. Type a question or tap Talk.";
+});
+</script>
+</body></html>
