@@ -282,14 +282,30 @@ function startChloeraListening(){
   $("chloeraTalk").disabled=true; recognition.start();
  }catch(e){$("chloeraTalk").disabled=false;$("chloeraStatus").textContent="The microphone could not start. Check Safari's microphone permission and try again.";}
 }
-function askChloera(){
+async function askChloera(){
  const field=$("chloeraQuestion");
  const question=(field.value||"").trim();
  if(!question){$("chloeraStatus").textContent="Type your question first, and I'll help you.";field.focus();return;}
- const answer=chloeraAnswer(question);
- $("chloeraStatus").textContent=answer;
- speakText(answer);
- field.value="";
+ $("chloeraStatus").textContent="Chloera is thinking...";
+ field.disabled=true;
+ try{
+  const response=await fetch("https://chloera-ai.avancenamarychel.workers.dev",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:question,history:[]})
+  });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"The AI service returned an error.");
+  const answer=data.reply||"I couldn't generate a response. Please try again.";
+  $("chloeraStatus").textContent=answer;
+  speakText(answer);
+  field.value="";
+ }catch(error){
+  $("chloeraStatus").textContent="I couldn't reach my AI service: "+error.message;
+ }finally{
+  field.disabled=false;
+  field.focus();
+ }
 }
 window.chloeraAnswer=chloeraAnswer;
 window.chloeraStartListening=startChloeraListening;
