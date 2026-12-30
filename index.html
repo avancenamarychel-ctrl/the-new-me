@@ -246,8 +246,8 @@ showDailyVerse();
 
 let voiceEnabled=true;
 function greetingText(){
- const h=new Date().getHours();
- const hello=h<12?"Good morning":h<18?"Good afternoon":"Good evening";
+ const h=Number(new Intl.DateTimeFormat("en-PH",{timeZone:"Asia/Manila",hour:"numeric",hourCycle:"h23"}).format(new Date()));
+ const hello=h>=5&&h<12?"Good morning":h>=12&&h<18?"Good afternoon":"Good evening";
  const rows=records.filter(x=>(!x.kind||x.kind==="daily")&&x.weight&&x.date).sort((a,b)=>b.date.localeCompare(a.date));
  const workouts=records.filter(x=>x.kind==="workout");
  const lines=[
